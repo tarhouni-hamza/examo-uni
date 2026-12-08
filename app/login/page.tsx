@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { signIn } from "@/auth";
+import { GraduationCap } from "lucide-react";
+async function login(formData: FormData) {
+  "use server";
+  try {
+    await signIn("credentials", {
+      email: String(formData.get("email")),
+      password: String(formData.get("password")),
+      redirectTo: "/dashboard",
+    });
+  } catch (e) {
+    throw e;
+  }
+}
+export default async function Login({
+  searchParams,
+}: {
+  searchParams: Promise<{ created?: string }>;
+}) {
+  const { created } = await searchParams;
+  return (
+    <main className="grid min-h-screen place-items-center bg-paper px-5 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-black/5 bg-white p-8 shadow-soft">
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold">
+          <GraduationCap className="text-brand" />
+          examo.
+        </Link>
+        <h1 className="mt-8 text-2xl font-semibold">Welcome back</h1>
+        <p className="mt-2 text-sm text-muted">Pick up where you left off.</p>
+        {created && (
+          <p className="mt-4 rounded-xl bg-brand-soft p-3 text-sm text-brand-dark">
+            Account created. You can now log in.
+          </p>
+        )}
+        <form action={login} className="mt-7 space-y-4">
+          <label className="block text-sm font-medium">
+            Email
+            <input
+              name="email"
+              type="email"
+              required
+              className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
+            />
+          </label>
+          <label className="block text-sm font-medium">
+            Password
+            <input
+              name="password"
+              type="password"
+              required
+              className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
+            />
+          </label>
+          <button className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white">
+            Log in
+          </button>
+        </form>
+        <p className="mt-6 text-center text-sm text-muted">
+          New to Examo?{" "}
+          <Link href="/signup" className="font-semibold text-brand">
+            Create an account
+          </Link>
+        </p>
+      </div>
+    </main>
+  );
+}

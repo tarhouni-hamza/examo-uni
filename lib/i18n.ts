@@ -1,0 +1,47 @@
+export const locales = ["ar", "fr", "en"] as const;
+export type Locale = (typeof locales)[number];
+
+export const messages = {
+  en: {
+    dashboard: "Dashboard",
+    subjects: "My subjects",
+    practice: "Practice",
+    flashcards: "Flashcards",
+    progress: "Progress",
+    groups: "Study groups",
+    settings: "Settings",
+    greeting: "Your next step starts here.",
+    today: "Today's plan",
+    start: "Start a 25-minute session",
+    view: "View all",
+    ready: "One focused session at a time.",
+  },
+  fr: {
+    dashboard: "Tableau de bord",
+    subjects: "Mes matières",
+    practice: "Entraînement",
+    flashcards: "Cartes mémoire",
+    progress: "Progression",
+    groups: "Groupes d'étude",
+    settings: "Paramètres",
+    greeting: "Votre prochaine étape commence ici.",
+    today: "Programme du jour",
+    start: "Démarrer une session de 25 min",
+    view: "Tout voir",
+    ready: "Une session concentrée à la fois.",
+  },
+  ar: {
+    dashboard: "لوحة التحكم",
+    subjects: "موادي",
+    practice: "التدريب",
+    flashcards: "بطاقات المراجعة",
+    progress: "التقدم",
+    groups: "مجموعات الدراسة",
+    settings: "الإعدادات",
+    greeting: "خطوتك القادمة تبدأ من هنا.",
+    today: "خطة اليوم",
+    start: "ابدأ جلسة 25 دقيقة",
+    view: "عرض الكل",
+    ready: "جلسة تركيز واحدة في كل مرة.",
+  },
+} satisfies Record<Locale, Record<string, string>>;

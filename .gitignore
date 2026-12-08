@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+coverage
+dist
+.env*
+!.env.example
+*.log
+.DS_Store
+.vercel
+uploads/
+public/uploads/
+
+*.tsbuildinfo

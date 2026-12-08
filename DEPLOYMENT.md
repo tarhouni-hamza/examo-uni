@@ -1,0 +1,72 @@
+# Deploy Examo to Vercel
+
+This guide prepares the current MVP for a small private preview. It is not a
+production security certification. Review the launch blockers in
+[`PRODUCT_SPEC.md`](./PRODUCT_SPEC.md) before opening the app to the public.
+
+## 1. Create the production database
+
+Create a managed PostgreSQL database with your provider (for example, Neon or
+Supabase). Use its TLS connection string. Keep a separate database for Preview
+and Production so preview data cannot overwrite real user data.
+
+## 2. Apply the schema
+
+This repository includes an initial Prisma migration. From a trusted terminal,
+set `DATABASE_URL` to the target database and run:
+
+```bash
+npm ci
+npm run db:deploy
+```
+
+Do this once for each database before the first deployment. For future schema
+changes, create and review a migration locally with `npm run db:migrate`, commit
+the generated `prisma/migrations` files, then apply them with `npm run db:deploy`.
+Do not use `prisma db push` for deployed databases. Do not run the demo seed
+against a shared or production database.
+
+## 3. Connect the source to Vercel
+
+Push this project directory to a private GitHub repository, then import that
+repository in Vercel. Vercel should detect the Next.js framework automatically.
+Use the repository root containing `package.json` and `prisma/schema.prisma` as
+the project root. Keep the default install and build commands; the build script
+generates Prisma Client before running `next build`.
+
+## 4. Set environment variables
+
+Set these in Vercel for Preview and Production, using the matching database for
+each environment:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | TLS-enabled connection string for that environment's PostgreSQL database |
+| `AUTH_SECRET` | A unique, high-entropy secret; generate a different value from local development |
+| `NEXT_PUBLIC_APP_URL` | The canonical HTTPS URL for that deployment (use the Vercel preview URL for Preview and your domain for Production) |
+
+Do not copy `.env` to Vercel or commit it to Git. Do not set demo credentials,
+`OPENAI_API_KEY`, or storage tokens unless the corresponding feature is
+intentionally configured. Auth.js can use Vercel's deployment URL; only set
+`AUTH_URL` if your hosting configuration requires it.
+
+## 5. Deploy a preview and verify
+
+Deploy a Preview first, then check:
+
+- `https://YOUR_PREVIEW_URL/api/health` returns `{"status":"ok",...}`.
+- Signup, login, and sign-out work over HTTPS.
+- A new account can create a subject and use the study features without seeing another user's records.
+- The browser has no uncaught errors, and `/icon.svg` loads successfully.
+- Preview and Production are connected to separate databases.
+
+After preview review, assign the Production domain and confirm `NEXT_PUBLIC_APP_URL`
+and `DATABASE_URL` are set to the Production values before deploying.
+
+## Before inviting more than a small preview group
+
+The demo still has unfinished product and operational work. In particular, the
+dashboard focus list is illustrative, full quiz and mock-exam results are not
+persisted, Arabic RTL needs end-to-end review, and account recovery, rate
+limiting, private file storage, backups, monitoring, export/deletion, and legal
+review are not complete. Do not seed shared environments with the demo account.
