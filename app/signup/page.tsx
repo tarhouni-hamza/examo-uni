@@ -16,9 +16,14 @@ async function signup(formData: FormData) {
   if (!parsed.success) redirect("/signup?error=invalid");
 
   const email = parsed.data.email.toLowerCase();
-  if (await prisma.user.findUnique({ where: { email } })) {
-    redirect("/signup?error=exists");
+  let existingUser;
+  try {
+    existingUser = await prisma.user.findUnique({ where: { email } });
+  } catch (error) {
+    logSignupDatabaseError("lookup", error);
+    redirect("/signup?error=unavailable");
   }
+  if (existingUser) redirect("/signup?error=exists");
 
   const passwordHash = await hash(parsed.data.password, 12);
   try {
@@ -40,10 +45,19 @@ async function signup(formData: FormData) {
     ) {
       redirect("/signup?error=exists");
     }
-    throw error;
+    logSignupDatabaseError("create", error);
+    redirect("/signup?error=unavailable");
   }
 
   redirect("/login?created=1");
+}
+
+function logSignupDatabaseError(operation: string, error: unknown) {
+  const code =
+    typeof error === "object" && error !== null && "code" in error
+      ? String(error.code)
+      : "unknown";
+  console.error("Signup database operation failed", { operation, code });
 }
 
 export default async function Signup({
@@ -71,7 +85,9 @@ export default async function Signup({
           >
             {error === "exists"
               ? "An account with this email already exists."
-              : "Please check your details and try again."}
+              : error === "unavailable"
+                ? "Account creation is temporarily unavailable. Please try again shortly."
+                : "Please check your details and try again."}
           </p>
         )}
         <form action={signup} className="mt-7 space-y-4">

@@ -1,6 +1,6 @@
 # Deploy Examo to Vercel
 
-This guide prepares the current MVP for a small private preview. It is not a
+This guide prepares the current MVP for a private beta. It is not a
 production security certification. Review the launch blockers in
 [`PRODUCT_SPEC.md`](./PRODUCT_SPEC.md) before opening the app to the public.
 
@@ -39,10 +39,10 @@ generates Prisma Client before running `next build`.
 Set these in Vercel for Preview and Production, using the matching database for
 each environment:
 
-| Variable | Value |
-| --- | --- |
-| `DATABASE_URL` | TLS-enabled connection string for that environment's PostgreSQL database |
-| `AUTH_SECRET` | A unique, high-entropy secret; generate a different value from local development |
+| Variable              | Value                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`        | TLS-enabled pooled connection string for that environment's PostgreSQL database                                     |
+| `AUTH_SECRET`         | A unique, high-entropy secret; generate a different value from local development                                    |
 | `NEXT_PUBLIC_APP_URL` | The canonical HTTPS URL for that deployment (use the Vercel preview URL for Preview and your domain for Production) |
 
 Do not copy `.env` to Vercel or commit it to Git. Do not set demo credentials,
@@ -50,11 +50,19 @@ Do not copy `.env` to Vercel or commit it to Git. Do not set demo credentials,
 intentionally configured. Auth.js can use Vercel's deployment URL; only set
 `AUTH_URL` if your hosting configuration requires it.
 
+For migrations, run `npm run db:deploy` from a trusted terminal using the
+provider's direct (non-pooled) PostgreSQL connection string as `DATABASE_URL`.
+For Vercel runtime, use the provider's pooled connection string. Follow the
+provider's Prisma guidance for pool mode and connection limits; do not copy a
+pool suffix or limit from another provider.
+
 ## 5. Deploy a preview and verify
 
 Deploy a Preview first, then check:
 
 - `https://YOUR_PREVIEW_URL/api/health` returns `{"status":"ok",...}`.
+- A database connectivity or missing-schema problem returns HTTP 503 from the
+  health endpoint, with a safe status and no connection details.
 - Signup, login, and sign-out work over HTTPS.
 - A new account can create a subject and use the study features without seeing another user's records.
 - The browser has no uncaught errors, and `/icon.svg` loads successfully.
@@ -70,3 +78,20 @@ dashboard focus list is illustrative, full quiz and mock-exam results are not
 persisted, Arabic RTL needs end-to-end review, and account recovery, rate
 limiting, private file storage, backups, monitoring, export/deletion, and legal
 review are not complete. Do not seed shared environments with the demo account.
+
+## Database capacity for 100 users
+
+PostgreSQL can store 100 accounts easily. That number alone does not describe
+traffic capacity: 100 registered accounts differ from 100 simultaneous active
+users. Vercel can run multiple serverless instances, and each instance can open
+database connections. Use a managed PostgreSQL plan with a pooler, set the
+runtime connection string and connection cap according to that provider's
+Prisma/Vercel instructions, and monitor active connections, CPU, memory, and
+query latency. Keep the migration connection direct and the runtime connection
+pooled where the provider recommends it.
+
+This repository has not been load-tested at 100 concurrent users. Before
+promising that traffic level, run a controlled load test against a staging
+deployment with a staging database sized like production. Add distributed
+signup/API rate limiting and alerting before sharing publicly; this app does not
+currently implement those controls.

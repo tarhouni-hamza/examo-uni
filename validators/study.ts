@@ -26,7 +26,7 @@ export const questionSchema = z.object({
   explanation: z.string().max(5000).optional(),
 });
 export const signupSchema = z.object({
-  name: z.string().min(2).max(80),
-  email: z.string().email(),
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().email(),
   password: z.string().min(10).max(128),
 });
