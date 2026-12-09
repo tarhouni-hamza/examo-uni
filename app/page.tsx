@@ -51,9 +51,24 @@ const steps = [
   ["Practice and adjust", "Work through sessions and keep improving."],
 ];
 
+const websiteStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Examo",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://examoapp.vercel.app",
+  description:
+    "A study planner for university exams, revision plans, active recall and study progress.",
+};
+
 export default function Home() {
   return (
     <main className="overflow-hidden bg-[#f7f8f5] text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
         <Link
           href="/"
@@ -100,26 +115,25 @@ export default function Home() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-14 lg:grid-cols-[1fr_0.94fr] lg:gap-16 lg:px-10 lg:pb-32">
         <div className="relative z-10">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-dark shadow-sm">
-            <Sparkles size={14} /> A calmer way to prepare
+            <Sparkles size={14} /> A study planner for university exams
           </div>
           <h1 className="max-w-2xl text-[42px] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-6xl lg:text-[68px]">
-            Your next exam,
+            University exam prep,
             <br />
             <span className="text-brand">one clear step</span>
             <br />
             at a time.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            Keep your courses, revision plan and practice in one focused space.
-            Know what to work on today, and make steady progress without the
-            last-minute scramble.
+            Organize your courses, build a realistic revision plan, practice
+            active recall and track your progress in one focused study space.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/signup"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(40,124,112,.2)] transition hover:-translate-y-0.5 hover:bg-brand-dark"
             >
-              Build my study plan <ArrowRight size={17} />
+              Create my study plan <ArrowRight size={17} />
             </Link>
             <a
               href="#how"
@@ -149,7 +163,7 @@ export default function Home() {
                   Your workspace
                 </p>
                 <h2 className="mt-1.5 text-xl font-semibold tracking-tight">
-                  Today&apos;s study plan
+                  Your study dashboard
                 </h2>
                 <p className="mt-1 text-xs text-muted">
                   A little progress adds up.
