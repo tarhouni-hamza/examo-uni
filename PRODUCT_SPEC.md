@@ -27,7 +27,7 @@ A student creates an account using name, email and password. The current first-r
 
 ### Daily dashboard
 
-The dashboard shows account-owned subjects, due flashcards, open mistakes, a suggested focus list and subject mastery derived from tracked topic mastery. Demo task rows are currently illustrative UI content and are not saved tasks; replace them with the user's `StudyTask` records before production.
+The dashboard shows account-owned subjects, due flashcards, study sessions, and subject mastery derived from tracked topic mastery. The focus list loads the signed-in user's saved `StudyTask` records and persists task completion to that user's plan; a new account sees an empty state until it creates study data.
 
 ### Study plan
 

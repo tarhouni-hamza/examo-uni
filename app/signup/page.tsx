@@ -4,6 +4,7 @@ import { hash } from "bcryptjs";
 import { GraduationCap } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { signupSchema } from "@/validators/study";
+import { sendAccountNotice } from "@/lib/account-notifications";
 
 async function signup(formData: FormData) {
   "use server";
@@ -27,7 +28,7 @@ async function signup(formData: FormData) {
 
   const passwordHash = await hash(parsed.data.password, 12);
   try {
-    await prisma.user.create({
+    const user = await prisma.user.create({
       data: {
         name: parsed.data.name,
         email,
@@ -35,6 +36,17 @@ async function signup(formData: FormData) {
         profile: { create: { language: "ar", dailyStudyMinutes: 120 } },
       },
     });
+    try {
+      await sendAccountNotice({
+        event: "signup",
+        name: user.name,
+        email: user.email,
+      });
+    } catch (error) {
+      console.warn("Account email notification failed", {
+        reason: error instanceof Error ? error.name : "unknown",
+      });
+    }
   } catch (error) {
     // The unique email constraint is the final guard when two signups race.
     if (

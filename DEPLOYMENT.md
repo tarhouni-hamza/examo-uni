@@ -23,8 +23,8 @@ npm run db:deploy
 Do this once for each database before the first deployment. For future schema
 changes, create and review a migration locally with `npm run db:migrate`, commit
 the generated `prisma/migrations` files, then apply them with `npm run db:deploy`.
-Do not use `prisma db push` for deployed databases. Do not run the demo seed
-against a shared or production database.
+Do not use `prisma db push` for deployed databases. This project no longer
+includes a demonstration seed command; create test accounts through signup.
 
 ## 3. Connect the source to Vercel
 
@@ -44,11 +44,24 @@ each environment:
 | `DATABASE_URL`        | TLS-enabled pooled connection string for that environment's PostgreSQL database                                     |
 | `AUTH_SECRET`         | A unique, high-entropy secret; generate a different value from local development                                    |
 | `NEXT_PUBLIC_APP_URL` | The canonical HTTPS URL for that deployment (use the Vercel preview URL for Preview and your domain for Production) |
+| `RESEND_API_KEY`      | Secret key from Resend; leave unset to disable owner email alerts                                                     |
+| `RESEND_FROM_EMAIL`   | Sender address allowed by your Resend account; verify your sending domain for production delivery                    |
+| `ACCOUNT_ALERT_EMAIL` | Inbox that receives new-account and successful-login alerts                                                           |
 
-Do not copy `.env` to Vercel or commit it to Git. Do not set demo credentials,
-`OPENAI_API_KEY`, or storage tokens unless the corresponding feature is
-intentionally configured. Auth.js can use Vercel's deployment URL; only set
+Do not copy `.env` to Vercel or commit it to Git. Do not set `OPENAI_API_KEY`
+or storage tokens unless the corresponding feature is intentionally configured.
+Auth.js can use Vercel's deployment URL; only set
 `AUTH_URL` if your hosting configuration requires it.
+
+Account alerts send a user's name, email address, event type, and event time to
+`ACCOUNT_ALERT_EMAIL` through Resend. Add the API key only after creating it in
+your Resend account, and use a sender address allowed by that account. Without
+all three email settings, account creation and login still work and the app
+skips the notification. For local development, set them in your ignored `.env`
+file; in Vercel, add them to the environments where you want alerts. Resend's
+[Node.js email guide](https://resend.com/nodejs) documents API setup; its
+[sender domain guidance](https://resend.com/changelog/official-n8n-node-for-resend)
+explains how to send from a verified domain.
 
 For migrations, run `npm run db:deploy` from a trusted terminal using the
 provider's direct (non-pooled) PostgreSQL connection string as `DATABASE_URL`.
@@ -64,7 +77,7 @@ Deploy a Preview first, then check:
 - A database connectivity or missing-schema problem returns HTTP 503 from the
   health endpoint, with a safe status and no connection details.
 - Signup, login, and sign-out work over HTTPS.
-- A new account can create a subject and use the study features without seeing another user's records.
+- A new account starts with empty, user-owned study records and sees no sample tasks; a returning account sees its saved subjects, plans, flashcards, and progress.
 - The browser has no uncaught errors, and `/icon.svg` loads successfully.
 - Preview and Production are connected to separate databases.
 
@@ -73,11 +86,9 @@ and `DATABASE_URL` are set to the Production values before deploying.
 
 ## Before inviting more than a small preview group
 
-The demo still has unfinished product and operational work. In particular, the
-dashboard focus list is illustrative, full quiz and mock-exam results are not
-persisted, Arabic RTL needs end-to-end review, and account recovery, rate
-limiting, private file storage, backups, monitoring, export/deletion, and legal
-review are not complete. Do not seed shared environments with the demo account.
+This is still an MVP. Full quiz and mock-exam results are not persisted, Arabic
+RTL needs end-to-end review, and account recovery, rate limiting, private file
+storage, backups, monitoring, export/deletion, and legal review are not complete.
 
 ## Database capacity for 100 users
 

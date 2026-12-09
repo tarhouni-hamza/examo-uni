@@ -17,6 +17,14 @@ export default function Privacy() {
           upload documents containing sensitive personal information unless you
           have a clear reason and understand how they will be used.
         </p>
+        <h2>Account activity alerts</h2>
+        <p>
+          When owner email alerts are configured, Examo sends the account
+          holder&apos;s name, email address, event type (new account or successful
+          sign-in) and event time to the service operator&apos;s alert inbox using
+          Resend. Login alerts are sent only after a successful sign-in. These
+          alerts are disabled until mail settings are added.
+        </p>
         <h2>Your study materials</h2>
         <p>
           Uploaded materials are intended to support your personal study

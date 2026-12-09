@@ -160,77 +160,20 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
-              {[
-                ["03", "sessions"],
-                ["75", "minutes"],
-                ["02", "completed"],
-              ].map(([value, label]) => (
-                <div
-                  key={label}
-                  className="rounded-2xl bg-[#f6f8f5] px-3 py-3.5 sm:px-4"
-                >
-                  <div className="text-xl font-semibold tracking-tight sm:text-2xl">
-                    {value}
-                  </div>
-                  <div className="mt-1 text-[10px] font-medium text-muted sm:text-xs">
-                    {label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-[#edf0ec] p-4 sm:p-5">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold">Your focus</span>
-                <span className="text-xs font-semibold text-brand">
-                  2 of 3 done
-                </span>
+            <div className="mt-6 rounded-2xl border border-dashed border-[#d8e2dc] bg-[#f8faf8] px-5 py-8 text-center sm:px-8">
+              <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand">
+                <BookOpen size={22} />
               </div>
-              <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-[#edf1ee]">
-                <div className="h-full w-2/3 rounded-full bg-brand" />
+              <h3 className="mt-4 font-semibold">Your workspace starts empty</h3>
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted">
+                Add your own subjects and study plans. Your dashboard will show
+                the progress you make in your account.
+              </p>
+              <div className="mt-6 grid grid-cols-3 gap-2 text-xs font-medium text-muted">
+                <span className="rounded-xl bg-white px-2 py-3">Your courses</span>
+                <span className="rounded-xl bg-white px-2 py-3">Your tasks</span>
+                <span className="rounded-xl bg-white px-2 py-3">Your progress</span>
               </div>
-              {[
-                ["Review cell biology", "25 min", true],
-                ["Practice key concepts", "20 min", true],
-                ["Recall difficult terms", "30 min", false],
-              ].map(([title, duration, complete]) => (
-                <div
-                  key={String(title)}
-                  className="flex items-center gap-3 border-t border-[#edf0ec] py-3 first:border-t-0"
-                >
-                  <span
-                    className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${complete ? "bg-brand text-white" : "border border-[#cfd8d2] text-transparent"}`}
-                  >
-                    {complete ? (
-                      <Check size={12} strokeWidth={3} />
-                    ) : (
-                      <span className="sr-only">Not completed</span>
-                    )}
-                  </span>
-                  <span
-                    className={`flex-1 text-xs font-medium sm:text-sm ${complete ? "text-muted line-through decoration-[#bdc9c3]" : "text-ink"}`}
-                  >
-                    {title}
-                  </span>
-                  <span className="text-[11px] text-muted">{duration}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#edf5f1] p-3.5 sm:p-4">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand">
-                <BookOpen size={17} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold sm:text-sm">
-                  Next up: active recall
-                </p>
-                <p className="mt-0.5 text-[11px] text-muted">
-                  Review a topic you studied yesterday.
-                </p>
-              </div>
-              <ArrowRight size={16} className="ml-auto shrink-0 text-brand" />
             </div>
             <div className="pointer-events-none absolute -left-5 top-24 hidden items-center gap-2 rounded-2xl border border-[#e8ede8] bg-white px-3.5 py-3 shadow-[0_12px_36px_rgba(23,55,48,.12)] sm:flex lg:-left-9">
               <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#fff4dc] text-[#a87820]">
@@ -247,7 +190,7 @@ export default function Home() {
             </div>
           </div>
           <p className="relative mt-4 text-center text-[11px] text-muted">
-            A preview of your study space · Your plan is yours to shape
+            Your personal workspace · Starts with your own study data
           </p>
         </div>
       </section>

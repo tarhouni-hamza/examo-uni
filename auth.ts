@@ -4,6 +4,7 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 import { compare } from "bcryptjs";
 import { z } from "zod";
+import { sendAccountNotice } from "@/lib/account-notifications";
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
@@ -41,6 +42,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       if (session.user && token.sub) session.user.id = token.sub;
       return session;
+    },
+  },
+  events: {
+    async signIn({ user }) {
+      if (!user.email) return;
+      try {
+        await sendAccountNotice({
+          event: "login",
+          name: user.name ?? null,
+          email: user.email,
+        });
+      } catch (error) {
+        console.warn("Account email notification failed", {
+          reason: error instanceof Error ? error.name : "unknown",
+        });
+      }
     },
   },
 });

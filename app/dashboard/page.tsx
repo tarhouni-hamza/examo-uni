@@ -1,7 +1,7 @@
 import { AppShell } from "@/components/app-shell";
 import { StatCard } from "@/components/stat-card";
 import { ProgressBar } from "@/components/progress-bar";
-import { TaskList } from "@/components/task-list";
+import { TaskList, type DashboardTask } from "@/components/task-list";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
@@ -23,7 +23,7 @@ export default async function Dashboard() {
   weekStart.setHours(0, 0, 0, 0);
   const recentWindow = new Date(now);
   recentWindow.setDate(recentWindow.getDate() - 30);
-  const [user, subjects, subjectCount, flashcardsDue, studySessions] =
+  const [user, subjects, subjectCount, flashcardsDue, studySessions, planTasks] =
     await Promise.all([
       prisma.user.findUnique({
         where: { id: session.user.id },
@@ -44,7 +44,20 @@ export default async function Dashboard() {
         where: { userId: session.user.id, startedAt: { gte: recentWindow } },
         select: { startedAt: true, durationMinutes: true },
       }),
+      prisma.studyTask.findMany({
+        where: { plan: { userId: session.user.id }, status: "TODO" },
+        include: { chapter: { include: { subject: { select: { name: true } } } } },
+        orderBy: [{ scheduledFor: "asc" }, { priority: "asc" }],
+        take: 3,
+      }),
     ]);
+  const dashboardTasks: DashboardTask[] = planTasks.map((task) => ({
+    id: task.id,
+    title: task.title,
+    subject: task.chapter?.subject.name ?? "Independent study",
+    durationMinutes: task.durationMinutes,
+    completed: false,
+  }));
   const weekMinutes = studySessions
     .filter((studySession) => studySession.startedAt >= weekStart)
     .reduce((total, studySession) => total + studySession.durationMinutes, 0);
@@ -122,19 +135,16 @@ export default async function Dashboard() {
         <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="font-semibold">Today&apos;s focus</h2>
+              <h2 className="font-semibold">Your study tasks</h2>
               <p className="mt-1 text-xs text-muted">
-                A suggested starting point. Adjust it to your day.
+                Saved tasks from your revision plans.
               </p>
             </div>
             <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-dark">
-              3 suggested sessions
+              {planTasks.length} upcoming {planTasks.length === 1 ? "task" : "tasks"}
             </span>
           </div>
-          <TaskList />
-          <button className="mt-4 w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand-dark">
-            Start a 25-minute session
-          </button>
+          <TaskList initialTasks={dashboardTasks} />
         </section>
         <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-7">
           <div className="flex items-center justify-between">

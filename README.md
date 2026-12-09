@@ -28,15 +28,13 @@ cp .env.example .env
 npm install
 npx prisma generate
 npx prisma migrate dev --name init
-npm run db:seed
 npm run dev
 ```
 
 Open http://localhost:3000. The health endpoint is `/api/health`.
 
-### Demo account
-
-The seed script creates `demo@examo.local` with password `ExamoDemo2026!` and sample content. This is local demonstration content only. Change or remove these credentials before any shared deployment.
+Every account starts with its own empty study workspace. Subjects, plans,
+flashcards and progress are saved to that account and restored after sign-in.
 
 ## Environment variables
 
@@ -50,6 +48,9 @@ The seed script creates `demo@examo.local` with password `ExamoDemo2026!` and sa
 | `OPENAI_API_KEY` | No | Reserved for optional AI study tools; not used by core MVP |
 | `BLOB_READ_WRITE_TOKEN` | No | Reserved for private file storage integration |
 | `NEXT_PUBLIC_APP_URL` | Recommended | Public canonical URL used for metadata and sitemap |
+| `RESEND_API_KEY` | No | Resend credential for owner account alerts |
+| `RESEND_FROM_EMAIL` | No | Verified/allowed sender address for account alerts |
+| `ACCOUNT_ALERT_EMAIL` | No | Operator inbox for successful sign-in and signup notices |
 
 Never commit real credentials. Server-only secrets must not use `NEXT_PUBLIC_`.
 
@@ -57,7 +58,6 @@ Never commit real credentials. Server-only secrets must not use `NEXT_PUBLIC_`.
 
 - `npm run db:push` — synchronize Prisma schema without migration history.
 - `npm run db:migrate` — create/apply a development migration.
-- `npm run db:seed` — add local demonstration data.
 
 Use migrations for shared environments. Back up production data before schema changes.
 
@@ -94,7 +94,7 @@ A web app manifest is included. Offline caching, background synchronization and 
 
 - Passwords are hashed with bcrypt.
 - Server-side validation is performed on signup, subject creation and study-plan inputs.
-- Private queries use authenticated user ownership filters.
+- Private queries and study-plan task updates use authenticated user ownership filters.
 - File upload endpoints are intentionally not exposed until private storage, MIME inspection, malware scanning, size limits and authorization are implemented.
 - Add distributed rate limiting, email verification, account recovery, audit coverage and security monitoring before production.
 
