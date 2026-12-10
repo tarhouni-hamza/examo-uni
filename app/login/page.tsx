@@ -33,9 +33,9 @@ async function googleLogin(formData: FormData) {
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ created?: string; error?: string; callbackUrl?: string }>;
+  searchParams: Promise<{ created?: string; existing?: string; error?: string; callbackUrl?: string }>;
 }) {
-  const { created, error, callbackUrl } = await searchParams;
+  const { created, existing, error, callbackUrl } = await searchParams;
   const destination = callbackUrl === "/admin" ? "/admin" : "/dashboard";
   return (
     <main className="grid min-h-screen place-items-center bg-paper px-5 py-12">
@@ -49,6 +49,11 @@ export default async function Login({
         {created && (
           <p className="mt-4 rounded-xl bg-brand-soft p-3 text-sm text-brand-dark">
             Account created. You can now log in.
+          </p>
+        )}
+        {existing && (
+          <p className="mt-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">
+            An account already exists for this email. Log in to continue.
           </p>
         )}
         {error && (

@@ -48,8 +48,8 @@ flashcards and progress are saved to that account and restored after sign-in.
 | `OPENAI_API_KEY` | No | Reserved for optional AI study tools; not used by core MVP |
 | `BLOB_READ_WRITE_TOKEN` | No | Reserved for private file storage integration |
 | `NEXT_PUBLIC_APP_URL` | Recommended | Public canonical URL used for metadata and sitemap |
-| `RESEND_API_KEY` | Required for email/password signup | Resend credential for verification codes and owner alerts |
-| `RESEND_FROM_EMAIL` | Required for email/password signup | Verified/allowed sender address for verification and account alerts |
+| `RESEND_API_KEY` | No | Optional Resend credential for owner signup/login alerts |
+| `RESEND_FROM_EMAIL` | No | Verified/allowed sender address for owner alerts |
 | `ACCOUNT_ALERT_EMAIL` | No | Operator inbox for successful sign-in and signup notices |
 | `ADMIN_EMAIL` | Yes, for owner dashboard | Email address allowed to view the private `/admin` dashboard |
 
@@ -97,7 +97,7 @@ A web app manifest is included. Offline caching, background synchronization and 
 - Server-side validation is performed on signup, subject creation and study-plan inputs.
 - Private queries and study-plan task updates use authenticated user ownership filters.
 - File upload endpoints are intentionally not exposed until private storage, MIME inspection, malware scanning, size limits and authorization are implemented.
-- Add distributed rate limiting, email verification, account recovery, audit coverage and security monitoring before production.
+- Add distributed rate limiting, account recovery, audit coverage and security monitoring before production.
 
 ## License
 
