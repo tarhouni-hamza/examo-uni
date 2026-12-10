@@ -52,6 +52,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async createUser({ user }) {
       if (!user.id) return;
       try {
+        const emailPrefix = (user.email?.split("@")[0] ?? "student")
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "")
+          .slice(0, 24);
+        const username = `${emailPrefix || "student"}_${user.id.replace(/-/g, "")}`;
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { username },
+        });
         await prisma.profile.upsert({
           where: { userId: user.id },
           create: { userId: user.id, language: "ar", dailyStudyMinutes: 120 },

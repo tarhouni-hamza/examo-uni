@@ -23,6 +23,7 @@ async function signup(formData: FormData) {
 
   const parsed = signupSchema.safeParse({
     name: formData.get("name"),
+    username: formData.get("username"),
     email: formData.get("email"),
     password: formData.get("password"),
   });
@@ -30,24 +31,42 @@ async function signup(formData: FormData) {
     const passwordIsInvalid = parsed.error.issues.some(
       (issue) => issue.path[0] === "password",
     );
-    redirect(`/signup?error=${passwordIsInvalid ? "password" : "invalid"}`);
+    const usernameIsInvalid = parsed.error.issues.some(
+      (issue) => issue.path[0] === "username",
+    );
+    redirect(
+      `/signup?error=${passwordIsInvalid ? "password" : usernameIsInvalid ? "username-format" : "invalid"}`,
+    );
   }
 
+  const username = parsed.data.username;
   const email = parsed.data.email.toLowerCase();
   let existingUser;
   try {
-    existingUser = await prisma.user.findUnique({ where: { email } });
+    existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { email: { equals: email, mode: "insensitive" } },
+          { username: { equals: username, mode: "insensitive" } },
+        ],
+      },
+      select: { email: true, username: true },
+    });
   } catch (error) {
     logSignupDatabaseError("lookup", error);
     redirect("/signup?error=unavailable");
   }
-  if (existingUser) redirect("/signup?error=exists");
+  if (existingUser?.email.toLowerCase() === email)
+    redirect("/signup?error=email-taken");
+  if (existingUser?.username?.toLowerCase() === username)
+    redirect("/signup?error=username-taken");
 
   const passwordHash = await hash(parsed.data.password, 12);
   try {
     const user = await prisma.user.create({
       data: {
         name: parsed.data.name,
+        username,
         email,
         passwordHash,
         profile: { create: { language: "ar", dailyStudyMinutes: 120 } },
@@ -65,14 +84,14 @@ async function signup(formData: FormData) {
       });
     }
   } catch (error) {
-    // The unique email constraint is the final guard when two signups race.
+    // Database unique indexes are the final guard when signups race.
     if (
       typeof error === "object" &&
       error !== null &&
       "code" in error &&
       error.code === "P2002"
     ) {
-      redirect("/signup?error=exists");
+      redirect("/signup?error=taken");
     }
     logSignupDatabaseError("create", error);
     redirect("/signup?error=unavailable");
@@ -95,6 +114,21 @@ export default async function Signup({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
+  const errorMessages: Record<string, string> = {
+    "email-taken": "An account with this email already exists.",
+    "username-taken": "That username is already in use. Choose another one.",
+    taken: "That email or username is already in use. Please choose another.",
+    "username-format": "Use 3–24 letters, numbers, or underscores for your username.",
+    unavailable:
+      "Account creation is temporarily unavailable. Please try again shortly.",
+    password:
+      "Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol.",
+    google:
+      "Google sign-in could not be completed. If you already have an account, try your existing sign-in method.",
+  };
+  const errorMessage = error
+    ? errorMessages[error] ?? "Please check your details and try again."
+    : null;
 
   return (
     <main className="grid min-h-screen place-items-center bg-paper px-5 py-12">
@@ -107,20 +141,12 @@ export default async function Signup({
         <p className="mt-2 text-sm text-muted">
           Start building a study system that works for you.
         </p>
-        {error && (
+        {errorMessage && (
           <p
             role="alert"
             className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700"
           >
-            {error === "exists"
-              ? "An account with this email already exists."
-              : error === "unavailable"
-                ? "Account creation is temporarily unavailable. Please try again shortly."
-                : error === "password"
-                  ? "Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol."
-                  : error === "google"
-                    ? "Google sign-in could not be completed. If you already have an account, try your existing sign-in method."
-                  : "Please check your details and try again."}
+            {errorMessage}
           </p>
         )}
         <form action={signup} className="mt-7 space-y-4">
@@ -133,6 +159,24 @@ export default async function Signup({
               className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
               placeholder="Your name"
             />
+          </label>
+          <label className="block text-sm font-medium">
+            Username
+            <input
+              name="username"
+              required
+              minLength={3}
+              maxLength={24}
+              pattern="[A-Za-z0-9_]{3,24}"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
+              placeholder="e.g. hamza_05"
+            />
+            <span className="mt-2 block text-xs text-muted">
+              3–24 characters: letters, numbers, or underscores. Usernames are not case-sensitive.
+            </span>
           </label>
           <label className="block text-sm font-medium">
             Email

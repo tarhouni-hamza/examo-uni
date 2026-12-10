@@ -27,6 +27,13 @@ export const questionSchema = z.object({
 });
 export const signupSchema = z.object({
   name: z.string().trim().min(2).max(80),
+  username: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(3, "Username must contain at least 3 characters")
+    .max(24, "Username must contain no more than 24 characters")
+    .regex(/^[a-z0-9_]+$/, "Use only letters, numbers, and underscores"),
   email: z.string().trim().email(),
   password: z
     .string()
