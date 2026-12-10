@@ -250,24 +250,6 @@ html.dark .border-black\/5,
 html.dark .border-black\/10 {
   border-color: rgba(220, 225, 255, 0.12);
 }
-html.dark .landing-device-frame .bg-white {
-  background: #ffffff;
-}
-html.dark .landing-device-frame .text-blue-950 {
-  color: #172554;
-}
-html.dark .landing-device-frame .text-blue-900 {
-  color: #1e3a8a;
-}
-html.dark .landing-device-frame .text-blue-800 {
-  color: #1e40af;
-}
-html.dark .landing-device-frame .bg-blue-50 {
-  background: #eff6ff;
-}
-html.dark .landing-device-frame .bg-indigo-50 {
-  background: #eef2ff;
-}
 html.dark input,
 html.dark select {
   background: #151a30;
