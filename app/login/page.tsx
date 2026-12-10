@@ -3,13 +3,16 @@ import { signIn } from "@/auth";
 import { GraduationCap } from "lucide-react";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
+function loginDestination(formData: FormData) {
+  return formData.get("callbackUrl") === "/admin" ? "/admin" : "/dashboard";
+}
 async function login(formData: FormData) {
   "use server";
   try {
     await signIn("credentials", {
       email: String(formData.get("email")),
       password: String(formData.get("password")),
-      redirectTo: "/dashboard",
+      redirectTo: loginDestination(formData),
     });
   } catch (error) {
     if (error instanceof AuthError) redirect("/login?error=credentials");
@@ -17,10 +20,10 @@ async function login(formData: FormData) {
   }
 }
 
-async function googleLogin() {
+async function googleLogin(formData: FormData) {
   "use server";
   try {
-    await signIn("google", { redirectTo: "/dashboard" });
+    await signIn("google", { redirectTo: loginDestination(formData) });
   } catch (error) {
     if (error instanceof AuthError) redirect("/login?error=google");
     throw error;
@@ -30,9 +33,10 @@ async function googleLogin() {
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ created?: string; error?: string }>;
+  searchParams: Promise<{ created?: string; error?: string; callbackUrl?: string }>;
 }) {
-  const { created, error } = await searchParams;
+  const { created, error, callbackUrl } = await searchParams;
+  const destination = callbackUrl === "/admin" ? "/admin" : "/dashboard";
   return (
     <main className="grid min-h-screen place-items-center bg-paper px-5 py-12">
       <div className="w-full max-w-md rounded-3xl border border-black/5 bg-white p-8 shadow-soft">
@@ -60,6 +64,7 @@ export default async function Login({
           </p>
         )}
         <form action={login} className="mt-7 space-y-4">
+          <input type="hidden" name="callbackUrl" value={destination} />
           <label className="block text-sm font-medium">
             Email
             <input
@@ -95,6 +100,7 @@ export default async function Login({
               <span className="h-px flex-1 bg-black/10" />
             </div>
             <form action={googleLogin}>
+              <input type="hidden" name="callbackUrl" value={destination} />
               <button
                 type="submit"
                 className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-semibold hover:bg-black/[0.03]"

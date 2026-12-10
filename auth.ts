@@ -87,6 +87,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
     },
     async signIn({ user }) {
+      if (user.id) {
+        try {
+          await prisma.auditLog.create({
+            data: {
+              userId: user.id,
+              action: "auth.sign_in",
+              entity: "User",
+            },
+          });
+        } catch (error) {
+          console.warn("Sign-in activity could not be recorded", {
+            reason: error instanceof Error ? error.name : "unknown",
+          });
+        }
+      }
       if (!user.email) return;
       try {
         await sendAccountNotice({

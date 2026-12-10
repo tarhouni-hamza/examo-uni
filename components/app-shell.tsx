@@ -7,6 +7,8 @@ import { MobileNav } from "@/components/mobile-nav";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { WorkspaceHeaderLabel } from "@/components/workspace-header-label";
+import { isAdminEmail } from "@/lib/admin";
+import { ShieldCheck } from "lucide-react";
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
@@ -75,6 +77,14 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-black/5 bg-white/85 px-4 shadow-[0_1px_8px_rgba(28,39,95,.035)] backdrop-blur-xl sm:px-6 md:h-[72px] md:px-9">
           <WorkspaceHeaderLabel />
           <div className="flex items-center gap-2 sm:gap-3">
+            {isAdminEmail(session.user.email) && (
+              <Link
+                href="/admin"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-soft px-3 text-xs font-semibold text-brand-dark transition hover:bg-brand/10 sm:text-sm"
+              >
+                <ShieldCheck size={16} /> Admin
+              </Link>
+            )}
             <ThemeToggle />
             <AppHeaderActions
               subjects={subjects.map(({ id, name }) => ({ id, name }))}

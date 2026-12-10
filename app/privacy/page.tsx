@@ -19,11 +19,17 @@ export default function Privacy() {
         </p>
         <h2>Account activity alerts</h2>
         <p>
-          When owner email alerts are configured, Examo sends the account
-          holder&apos;s name, email address, event type (new account or successful
-          sign-in) and event time to the service operator&apos;s alert inbox using
-          Resend. Login alerts are sent only after a successful sign-in. These
-          alerts are disabled until mail settings are added.
+          Email/password registration sends a six-digit email confirmation code
+          through Resend before the account is created. The code expires after
+          10 minutes and is stored as a keyed hash while pending. When owner
+          email alerts are configured, Examo also sends the account holder&apos;s
+          name, email address, event type (new account or successful sign-in)
+          and event time to the service operator&apos;s alert inbox using Resend.
+          Login alerts are sent only after a successful sign-in.
+        </p>
+        <p>
+          Google registration uses Google&apos;s email verification. Password
+          registration requires the email delivery service to be configured.
         </p>
         <h2>Your study materials</h2>
         <p>

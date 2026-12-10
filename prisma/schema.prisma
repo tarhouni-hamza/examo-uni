@@ -121,6 +121,23 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
+model SignupVerification {
+  id                   String   @id @default(uuid()) @db.Uuid
+  email                String   @unique
+  name                 String
+  username             String
+  passwordHash         String
+  codeHash             String   @db.Char(64)
+  attempts             Int      @default(0)
+  sendCount            Int      @default(1)
+  sendWindowStartedAt  DateTime @default(now())
+  lastSentAt           DateTime @default(now())
+  expiresAt            DateTime
+  createdAt            DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
 model University {
   id       String    @id @default(uuid()) @db.Uuid
   name     String

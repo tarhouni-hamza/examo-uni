@@ -48,9 +48,10 @@ flashcards and progress are saved to that account and restored after sign-in.
 | `OPENAI_API_KEY` | No | Reserved for optional AI study tools; not used by core MVP |
 | `BLOB_READ_WRITE_TOKEN` | No | Reserved for private file storage integration |
 | `NEXT_PUBLIC_APP_URL` | Recommended | Public canonical URL used for metadata and sitemap |
-| `RESEND_API_KEY` | No | Resend credential for owner account alerts |
-| `RESEND_FROM_EMAIL` | No | Verified/allowed sender address for account alerts |
+| `RESEND_API_KEY` | Required for email/password signup | Resend credential for verification codes and owner alerts |
+| `RESEND_FROM_EMAIL` | Required for email/password signup | Verified/allowed sender address for verification and account alerts |
 | `ACCOUNT_ALERT_EMAIL` | No | Operator inbox for successful sign-in and signup notices |
+| `ADMIN_EMAIL` | Yes, for owner dashboard | Email address allowed to view the private `/admin` dashboard |
 
 Never commit real credentials. Server-only secrets must not use `NEXT_PUBLIC_`.
 

@@ -44,24 +44,39 @@ each environment:
 | `DATABASE_URL`        | TLS-enabled pooled connection string for that environment's PostgreSQL database                                     |
 | `AUTH_SECRET`         | A unique, high-entropy secret; generate a different value from local development                                    |
 | `NEXT_PUBLIC_APP_URL` | The canonical HTTPS URL for that deployment (use the Vercel preview URL for Preview and your domain for Production) |
-| `RESEND_API_KEY`      | Secret key from Resend; leave unset to disable owner email alerts                                                     |
+| `RESEND_API_KEY`      | Secret key from Resend; required for email/password signup confirmation and owner alerts                              |
 | `RESEND_FROM_EMAIL`   | Sender address allowed by your Resend account; verify your sending domain for production delivery                    |
 | `ACCOUNT_ALERT_EMAIL` | Inbox that receives new-account and successful-login alerts                                                           |
+| `ADMIN_EMAIL`         | Exact owner account email allowed to open the private `/admin` dashboard                                                   |
 
 Do not copy `.env` to Vercel or commit it to Git. Do not set `OPENAI_API_KEY`
 or storage tokens unless the corresponding feature is intentionally configured.
 Auth.js can use Vercel's deployment URL; only set
 `AUTH_URL` if your hosting configuration requires it.
 
-Account alerts send a user's name, email address, event type, and event time to
-`ACCOUNT_ALERT_EMAIL` through Resend. Add the API key only after creating it in
-your Resend account, and use a sender address allowed by that account. Without
-all three email settings, account creation and login still work and the app
-skips the notification. For local development, set them in your ignored `.env`
-file; in Vercel, add them to the environments where you want alerts. Resend's
+Email/password signup sends a six-digit verification code through Resend before
+creating the account. Codes expire after 10 minutes, allow five attempts, and
+are limited to three sends per hour per address. Google signup uses Google's
+verified email instead. `RESEND_API_KEY` and `RESEND_FROM_EMAIL` must be set for
+email/password signups to work. Account alerts send a user's name, email address,
+event type, and event time to `ACCOUNT_ALERT_EMAIL` when that recipient is set.
+Create the API key in your Resend account and use a sender address permitted by
+that account. For local development, use the ignored `.env` file; in Vercel,
+add them to the environments where you want email to work. Resend's
 [Node.js email guide](https://resend.com/nodejs) documents API setup; its
 [sender domain guidance](https://resend.com/changelog/official-n8n-node-for-resend)
 explains how to send from a verified domain.
+
+The private `/admin` dashboard is restricted to the account whose email matches
+`ADMIN_EMAIL` (case-insensitive). It shows registration counts, successful
+sign-ins, active accounts over 30 days, and recent accounts. Successful sign-in
+timestamps are recorded in `AuditLog`; database write failures are logged and
+do not block authentication. Set `ADMIN_EMAIL` in each Vercel environment where
+you want owner access.
+
+After adding a migration, apply it to the target database with
+`npm run db:deploy` from a trusted terminal before the deployment uses the new
+schema. The email confirmation flow requires the `SignupVerification` table.
 
 For migrations, run `npm run db:deploy` from a trusted terminal using the
 provider's direct (non-pooled) PostgreSQL connection string as `DATABASE_URL`.
