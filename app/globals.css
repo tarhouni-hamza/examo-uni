@@ -15,6 +15,9 @@ body {
   background: #f6f8f6;
   color: #17211f;
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 button,
 a,
@@ -26,6 +29,19 @@ textarea {
 ::selection {
   background: #d7eee7;
   color: #174c44;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 html.dark body {
   background: #111a18;

@@ -69,6 +69,12 @@ export async function POST(request: Request) {
           },
         ],
   );
+  if (topics.length === 0) {
+    return NextResponse.json(
+      { error: "Add a chapter or topic before creating a revision plan" },
+      { status: 422 },
+    );
+  }
   const tasks = generateStudyPlan({
     examDate: subject.examDate,
     availableMinutesPerDay: parsed.data.availableMinutesPerDay,

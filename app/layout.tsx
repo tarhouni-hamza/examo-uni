@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://examoapp.vercel.app";
+const siteUrl =
+  process.env.NEXT_PUBLIC_APP_URL || "https://examoapp.vercel.app";
 const description =
   "Prepare for university exams with a realistic study planner. Organize courses, plan revision, practice active recall and track your progress in Examo.";
 
@@ -53,7 +54,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("examo-theme")==="dark"){document.documentElement.classList.add("dark")}}catch{}',
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

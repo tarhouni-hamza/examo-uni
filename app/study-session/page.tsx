@@ -10,10 +10,10 @@ export default async function StudySession() {
       title="Focused study session"
       description="Put distractions aside and give one topic your full attention."
     >
-      <MockTimer minutes={25} />
+      <MockTimer minutes={25} saveOnComplete />
       <p className="mt-4 max-w-xl text-xs text-muted">
-        This focus timer is currently local to this page. Session history
-        recording will be connected in a later increment.
+        A completed 25 minute session is saved to your study history and
+        included in your progress chart and spreadsheet export.
       </p>
     </FeaturePage>
   );

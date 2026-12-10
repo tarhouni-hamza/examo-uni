@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { signIn } from "@/auth";
 import { GraduationCap } from "lucide-react";
+import { AuthError } from "next-auth";
+import { redirect } from "next/navigation";
 async function login(formData: FormData) {
   "use server";
   try {
@@ -9,16 +11,17 @@ async function login(formData: FormData) {
       password: String(formData.get("password")),
       redirectTo: "/dashboard",
     });
-  } catch (e) {
-    throw e;
+  } catch (error) {
+    if (error instanceof AuthError) redirect("/login?error=credentials");
+    throw error;
   }
 }
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; error?: string }>;
 }) {
-  const { created } = await searchParams;
+  const { created, error } = await searchParams;
   return (
     <main className="grid min-h-screen place-items-center bg-paper px-5 py-12">
       <div className="w-full max-w-md rounded-3xl border border-black/5 bg-white p-8 shadow-soft">
@@ -33,12 +36,23 @@ export default async function Login({
             Account created. You can now log in.
           </p>
         )}
+        {error && (
+          <p
+            role="alert"
+            className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700"
+          >
+            {error === "credentials"
+              ? "That email and password don’t match. Please try again."
+              : "Sign in failed. Please try again."}
+          </p>
+        )}
         <form action={login} className="mt-7 space-y-4">
           <label className="block text-sm font-medium">
             Email
             <input
               name="email"
               type="email"
+              autoComplete="email"
               required
               className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
             />
@@ -48,11 +62,15 @@ export default async function Login({
             <input
               name="password"
               type="password"
+              autoComplete="current-password"
               required
               className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
             />
           </label>
-          <button className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white">
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark"
+          >
             Log in
           </button>
         </form>

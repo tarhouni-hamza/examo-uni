@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { ProgressBar } from "@/components/progress-bar";
+import { ProgressInsights } from "@/components/progress-insights";
 export default async function Progress() {
   const s = await auth();
   if (!s?.user?.id) redirect("/login");
@@ -13,11 +14,15 @@ export default async function Progress() {
     }),
     prisma.studySession.findMany({
       where: { userId: s.user.id },
-      select: { durationMinutes: true },
+      select: { startedAt: true, durationMinutes: true },
+      orderBy: { startedAt: "desc" },
+      take: 5000,
     }),
     prisma.quizAttempt.findMany({
       where: { userId: s.user.id, score: { not: null } },
-      select: { score: true },
+      select: { score: true, startedAt: true },
+      orderBy: { startedAt: "desc" },
+      take: 5000,
     }),
   ]);
   const topics = subjects.flatMap((x) => x.chapters.flatMap((c) => c.topics));
@@ -30,6 +35,41 @@ export default async function Progress() {
         attempts.reduce((a, x) => a + (x.score || 0), 0) / attempts.length,
       )
     : 0;
+  const dateKey = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const daily = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - index));
+    const key = dateKey(date);
+    const daySessions = sessions.filter(
+      (item) => dateKey(item.startedAt) === key,
+    );
+    const dayAttempts = attempts.filter(
+      (item) => dateKey(item.startedAt) === key,
+    );
+    return {
+      day: new Intl.DateTimeFormat("en", { weekday: "short" }).format(date),
+      minutes: daySessions.reduce((sum, item) => sum + item.durationMinutes, 0),
+      accuracy: dayAttempts.length
+        ? Math.round(
+            dayAttempts.reduce((sum, item) => sum + (item.score ?? 0), 0) /
+              dayAttempts.length,
+          )
+        : null,
+    };
+  });
+  const masteryBySubject = subjects.map((subject) => {
+    const subjectTopics = subject.chapters.flatMap((chapter) => chapter.topics);
+    return {
+      subject: subject.name,
+      mastery: subjectTopics.length
+        ? Math.round(
+            subjectTopics.reduce((sum, topic) => sum + topic.mastery, 0) /
+              subjectTopics.length,
+          )
+        : 0,
+    };
+  });
   return (
     <FeaturePage
       title="Your progress"
@@ -60,6 +100,7 @@ export default async function Progress() {
           </p>
         </div>
       </div>
+      <ProgressInsights daily={daily} mastery={masteryBySubject} />
       <div className="mt-6 rounded-2xl border border-black/5 bg-white p-6">
         <h2 className="font-semibold">Exam readiness</h2>
         <p className="mt-2 text-sm leading-6 text-muted">

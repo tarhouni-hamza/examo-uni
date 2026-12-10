@@ -3,14 +3,77 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import { ProgressBar } from "@/components/progress-bar";
+import { PlanGenerator } from "@/components/plan-generator";
+import { revalidatePath } from "next/cache";
+
+async function addChapter(formData: FormData) {
+  "use server";
+  const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+  const subjectId = String(formData.get("subjectId") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const difficulty = Number(formData.get("difficulty") ?? 3);
+  const estimatedMinutes = Number(formData.get("estimatedMinutes") ?? 60);
+  if (
+    title.length < 2 ||
+    title.length > 120 ||
+    !Number.isInteger(difficulty) ||
+    difficulty < 1 ||
+    difficulty > 5 ||
+    !Number.isInteger(estimatedMinutes) ||
+    estimatedMinutes < 15 ||
+    estimatedMinutes > 480
+  )
+    redirect(`/subjects/${subjectId}?error=chapter`);
+  const subject = await prisma.subject.findFirst({
+    where: { id: subjectId, userId: session.user.id, deletedAt: null },
+    select: { id: true },
+  });
+  if (!subject) notFound();
+  const order = await prisma.chapter.count({ where: { subjectId } });
+  await prisma.chapter.create({
+    data: { subjectId, title, difficulty, estimatedMinutes, order },
+  });
+  revalidatePath(`/subjects/${subjectId}`);
+  revalidatePath("/subjects");
+  redirect(`/subjects/${subjectId}?added=chapter`);
+}
+
+async function addTopic(formData: FormData) {
+  "use server";
+  const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+  const subjectId = String(formData.get("subjectId") ?? "");
+  const chapterId = String(formData.get("chapterId") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  if (title.length < 2 || title.length > 120)
+    redirect(`/subjects/${subjectId}?error=topic`);
+  const chapter = await prisma.chapter.findFirst({
+    where: {
+      id: chapterId,
+      subject: { id: subjectId, userId: session.user.id, deletedAt: null },
+      deletedAt: null,
+    },
+    select: { id: true },
+  });
+  if (!chapter) notFound();
+  await prisma.topic.create({ data: { chapterId, title } });
+  revalidatePath(`/subjects/${subjectId}`);
+  revalidatePath("/dashboard");
+  revalidatePath("/progress");
+  redirect(`/subjects/${subjectId}?added=topic`);
+}
+
 export default async function SubjectDetail({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string; added?: string }>;
 }) {
   const s = await auth();
   if (!s?.user?.id) redirect("/login");
-  const { id } = await params;
+  const [{ id }, { error, added }] = await Promise.all([params, searchParams]);
   const subject = await prisma.subject.findFirst({
     where: { id, userId: s.user.id, deletedAt: null },
     include: {
@@ -31,6 +94,70 @@ export default async function SubjectDetail({
           ? `Exam date: ${subject.examDate.toLocaleDateString()}`
           : "Add an exam date to help shape your plan."}
       </p>
+      {(error || added) && (
+        <p
+          role={error ? "alert" : "status"}
+          className={`mt-3 text-sm ${error ? "text-red-700" : "text-brand-dark"}`}
+        >
+          {error === "chapter"
+            ? "Check the chapter name, difficulty and study time."
+            : error === "topic"
+              ? "Enter a topic name."
+              : added
+                ? `${added === "chapter" ? "Chapter" : "Topic"} added.`
+                : ""}
+        </p>
+      )}
+      <div className="mt-6">
+        <PlanGenerator subjectId={subject.id} />
+      </div>
+      <form
+        action={addChapter}
+        className="mt-5 grid gap-3 rounded-2xl border border-black/5 bg-white p-5 sm:grid-cols-[1fr_150px_150px_auto] sm:items-end"
+      >
+        <input type="hidden" name="subjectId" value={subject.id} />
+        <label className="text-sm font-medium">
+          Chapter name
+          <input
+            name="title"
+            required
+            minLength={2}
+            maxLength={120}
+            placeholder="Chapter title"
+            className="mt-2 w-full rounded-xl border border-black/10 px-3 py-2.5"
+          />
+        </label>
+        <label className="text-sm font-medium">
+          Difficulty
+          <select
+            name="difficulty"
+            defaultValue="3"
+            className="mt-2 w-full rounded-xl border border-black/10 px-3 py-2.5"
+          >
+            {[1, 2, 3, 4, 5].map((level) => (
+              <option key={level} value={level}>
+                {level} / 5
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm font-medium">
+          Study time
+          <input
+            name="estimatedMinutes"
+            type="number"
+            min="15"
+            max="480"
+            step="15"
+            defaultValue="60"
+            required
+            className="mt-2 w-full rounded-xl border border-black/10 px-3 py-2.5"
+          />
+        </label>
+        <button className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white">
+          Add chapter
+        </button>
+      </form>
       <div className="mt-8 space-y-4">
         {subject.chapters.map((c) => (
           <section
@@ -59,6 +186,28 @@ export default async function SubjectDetail({
                 No topics added to this chapter yet.
               </p>
             )}
+            <form
+              action={addTopic}
+              className="mt-5 flex flex-col gap-2 border-t border-black/5 pt-4 sm:flex-row"
+            >
+              <input type="hidden" name="subjectId" value={subject.id} />
+              <input type="hidden" name="chapterId" value={c.id} />
+              <label className="sr-only" htmlFor={`new-topic-${c.id}`}>
+                New topic for {c.title}
+              </label>
+              <input
+                id={`new-topic-${c.id}`}
+                name="title"
+                required
+                minLength={2}
+                maxLength={120}
+                placeholder="Add a topic"
+                className="min-w-0 flex-1 rounded-xl border border-black/10 px-3 py-2.5 text-sm"
+              />
+              <button className="rounded-xl border border-brand/25 px-4 py-2.5 text-sm font-semibold text-brand hover:bg-brand-soft">
+                Add topic
+              </button>
+            </form>
           </section>
         ))}
       </div>
