@@ -392,7 +392,9 @@ export default function Home() {
               Log in
             </Link>
           </nav>
-          <span className="text-xs text-muted">Made for focused learning.</span>
+          <span className="text-xs text-muted">
+            © 2026 Hamza Tarhouni. All rights reserved.
+          </span>
         </div>
       </footer>
     </main>
