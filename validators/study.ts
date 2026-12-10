@@ -28,5 +28,12 @@ export const questionSchema = z.object({
 export const signupSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email(),
-  password: z.string().min(10).max(128),
+  password: z
+    .string()
+    .min(12, "Use at least 12 characters")
+    .max(128, "Use no more than 128 characters")
+    .regex(/[a-z]/, "Add a lowercase letter")
+    .regex(/[A-Z]/, "Add an uppercase letter")
+    .regex(/[0-9]/, "Add a number")
+    .regex(/[^A-Za-z0-9]/, "Add a symbol"),
 });

@@ -16,6 +16,17 @@ async function login(formData: FormData) {
     throw error;
   }
 }
+
+async function googleLogin() {
+  "use server";
+  try {
+    await signIn("google", { redirectTo: "/dashboard" });
+  } catch (error) {
+    if (error instanceof AuthError) redirect("/login?error=google");
+    throw error;
+  }
+}
+
 export default async function Login({
   searchParams,
 }: {
@@ -43,6 +54,8 @@ export default async function Login({
           >
             {error === "credentials"
               ? "That email and password don’t match. Please try again."
+              : error === "google"
+                ? "Google sign-in could not be completed. If you already have an account, try your existing sign-in method."
               : "Sign in failed. Please try again."}
           </p>
         )}
@@ -74,6 +87,23 @@ export default async function Login({
             Log in
           </button>
         </form>
+        {process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET && (
+          <>
+            <div className="my-5 flex items-center gap-3 text-xs text-muted">
+              <span className="h-px flex-1 bg-black/10" />
+              <span>or</span>
+              <span className="h-px flex-1 bg-black/10" />
+            </div>
+            <form action={googleLogin}>
+              <button
+                type="submit"
+                className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-semibold hover:bg-black/[0.03]"
+              >
+                Continue with Google
+              </button>
+            </form>
+          </>
+        )}
         <p className="mt-6 text-center text-sm text-muted">
           New to Examo?{" "}
           <Link href="/signup" className="font-semibold text-brand">

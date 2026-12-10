@@ -5,6 +5,18 @@ import { GraduationCap } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { signupSchema } from "@/validators/study";
 import { sendAccountNotice } from "@/lib/account-notifications";
+import { signIn } from "@/auth";
+import { AuthError } from "next-auth";
+
+async function googleSignup() {
+  "use server";
+  try {
+    await signIn("google", { redirectTo: "/dashboard" });
+  } catch (error) {
+    if (error instanceof AuthError) redirect("/signup?error=google");
+    throw error;
+  }
+}
 
 async function signup(formData: FormData) {
   "use server";
@@ -14,7 +26,12 @@ async function signup(formData: FormData) {
     email: formData.get("email"),
     password: formData.get("password"),
   });
-  if (!parsed.success) redirect("/signup?error=invalid");
+  if (!parsed.success) {
+    const passwordIsInvalid = parsed.error.issues.some(
+      (issue) => issue.path[0] === "password",
+    );
+    redirect(`/signup?error=${passwordIsInvalid ? "password" : "invalid"}`);
+  }
 
   const email = parsed.data.email.toLowerCase();
   let existingUser;
@@ -99,7 +116,11 @@ export default async function Signup({
               ? "An account with this email already exists."
               : error === "unavailable"
                 ? "Account creation is temporarily unavailable. Please try again shortly."
-                : "Please check your details and try again."}
+                : error === "password"
+                  ? "Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol."
+                  : error === "google"
+                    ? "Google sign-in could not be completed. If you already have an account, try your existing sign-in method."
+                  : "Please check your details and try again."}
           </p>
         )}
         <form action={signup} className="mt-7 space-y-4">
@@ -129,15 +150,39 @@ export default async function Signup({
               name="password"
               type="password"
               required
-              minLength={10}
+              minLength={12}
+              maxLength={128}
+              autoComplete="new-password"
+              pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,128}"
+              title="Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol."
               className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
-              placeholder="At least 10 characters"
+              placeholder="At least 12 characters"
             />
+            <span className="mt-2 block text-xs text-muted">
+              Use 12+ characters with uppercase and lowercase letters, a number, and a symbol.
+            </span>
           </label>
           <button className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark">
             Create account
           </button>
         </form>
+        {process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET && (
+          <>
+            <div className="my-5 flex items-center gap-3 text-xs text-muted">
+              <span className="h-px flex-1 bg-black/10" />
+              <span>or</span>
+              <span className="h-px flex-1 bg-black/10" />
+            </div>
+            <form action={googleSignup}>
+              <button
+                type="submit"
+                className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-semibold hover:bg-black/[0.03]"
+              >
+                Continue with Google
+              </button>
+            </form>
+          </>
+        )}
         <p className="mt-6 text-center text-sm text-muted">
           Already have an account?{" "}
           <Link href="/login" className="font-semibold text-brand">

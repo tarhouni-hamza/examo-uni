@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 import { compare } from "bcryptjs";
@@ -10,6 +11,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers: [
+    ...(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET
+      ? [Google]
+      : []),
     Credentials({
       credentials: { email: {}, password: {} },
       async authorize(credentials) {
@@ -45,6 +49,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   events: {
+    async createUser({ user }) {
+      if (!user.id) return;
+      try {
+        await prisma.profile.upsert({
+          where: { userId: user.id },
+          create: { userId: user.id, language: "ar", dailyStudyMinutes: 120 },
+          update: {},
+        });
+        if (user.email) {
+          await sendAccountNotice({
+            event: "signup",
+            name: user.name ?? null,
+            email: user.email,
+          });
+        }
+      } catch (error) {
+        console.warn("OAuth account setup failed", {
+          reason: error instanceof Error ? error.name : "unknown",
+        });
+      }
+    },
     async signIn({ user }) {
       if (!user.email) return;
       try {
