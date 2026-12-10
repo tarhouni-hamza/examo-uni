@@ -1,15 +1,13 @@
 import Link from "next/link";
+import LandingPreview from "@/components/landing-preview";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Brain,
   CalendarDays,
   ChartNoAxesCombined,
   Check,
-  Clock3,
   GraduationCap,
-  Layers3,
   Sparkles,
 } from "lucide-react";
 
@@ -50,21 +48,6 @@ const steps = [
     title: "Study, review, adjust",
     description: "Practice what matters and update your plan as you go.",
   },
-];
-
-const previewDays = [
-  { label: "M", height: 34 },
-  { label: "T", height: 68 },
-  { label: "W", height: 46 },
-  { label: "T", height: 82 },
-  { label: "F", height: 54 },
-  { label: "S", height: 25 },
-  { label: "S", height: 42 },
-];
-
-const previewTasks = [
-  { subject: "Biology", task: "Review cell structure", time: "25 min" },
-  { subject: "Statistics", task: "Practice probability", time: "30 min" },
 ];
 
 const faq = [
@@ -108,146 +91,6 @@ function Logo() {
         examo<span className="text-brand">.</span>
       </span>
     </Link>
-  );
-}
-
-function ProductPreview() {
-  return (
-    <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-8 rounded-[40px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand/15 via-brand-soft/40 to-transparent blur-2xl"
-      />
-      <div className="relative overflow-hidden rounded-[26px] border border-black/[.07] bg-white p-3 shadow-lift sm:rounded-[30px] sm:p-4">
-        <div className="flex items-center justify-between border-b border-black/5 px-2 pb-3 sm:px-3">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand-soft text-brand">
-              <Layers3 size={16} aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold text-ink">Your workspace</p>
-              <p className="mt-0.5 text-[11px] text-muted">Study overview</p>
-            </div>
-          </div>
-          <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-medium text-muted">
-            Illustration
-          </span>
-        </div>
-
-        <div className="p-2 pt-4 sm:p-3 sm:pt-5">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs text-muted">A steady week starts here</p>
-              <h2 className="mt-1 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                Your study, in focus.
-              </h2>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold text-brand-dark">
-              <Sparkles size={13} aria-hidden="true" /> Your own data
-            </span>
-          </div>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-[1.2fr_.8fr]">
-            <section className="rounded-2xl border border-black/5 bg-paper p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-xs font-semibold text-ink">
-                    Study activity
-                  </h3>
-                  <p className="mt-1 text-[11px] text-muted">
-                    A sample weekly view
-                  </p>
-                </div>
-                <Clock3 size={16} className="text-brand" aria-hidden="true" />
-              </div>
-              <div
-                className="mt-4 flex h-24 items-end justify-between gap-2"
-                aria-hidden="true"
-              >
-                {previewDays.map((day, index) => (
-                  <div
-                    key={`${day.label}-${index}`}
-                    className="flex h-full flex-1 flex-col items-center justify-end gap-2"
-                  >
-                    <div className="flex h-full w-full items-end justify-center rounded-md bg-brand-soft/70 p-1">
-                      <div
-                        className="w-full max-w-5 rounded-sm bg-brand/80"
-                        style={{ height: `${day.height}%` }}
-                      />
-                    </div>
-                    <span className="text-[10px] font-medium text-muted">
-                      {day.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="flex flex-col justify-between rounded-2xl bg-[#173d36] p-4 text-white">
-              <div>
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-[#c4eadb]">
-                  <BookOpen size={17} aria-hidden="true" />
-                </span>
-                <p className="mt-4 text-[11px] font-medium text-white/65">
-                  A useful next step
-                </p>
-                <h3 className="mt-1 text-sm font-semibold leading-5">
-                  Add one course. Build from there.
-                </h3>
-              </div>
-              <div className="mt-5 flex items-center gap-2 text-[11px] font-semibold text-[#c4eadb]">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-white/10">
-                  <Check size={12} aria-hidden="true" />
-                </span>
-                Start with what you have
-              </div>
-            </section>
-          </div>
-
-          <section className="mt-3 rounded-2xl border border-black/5 p-4">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <h3 className="text-xs font-semibold text-ink">
-                  Example study tasks
-                </h3>
-                <p className="mt-1 text-[11px] text-muted">
-                  Sample content · replace with yours
-                </p>
-              </div>
-              <span className="text-[11px] font-medium text-muted">
-                This week
-              </span>
-            </div>
-            <div className="mt-3 space-y-2">
-              {previewTasks.map((task) => (
-                <div
-                  key={task.task}
-                  className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2.5"
-                >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white text-brand shadow-sm">
-                    <Check size={14} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-ink">
-                      {task.task}
-                    </p>
-                    <p className="mt-0.5 truncate text-[10px] text-muted">
-                      {task.subject}
-                    </p>
-                  </div>
-                  <span className="shrink-0 text-[10px] font-medium text-muted">
-                    {task.time}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-      <p className="relative mt-3 text-center text-xs text-muted">
-        Example interface · your account starts with your own empty workspace
-      </p>
-    </div>
   );
 }
 
@@ -304,24 +147,24 @@ export default function Home() {
       <section className="relative isolate border-b border-black/5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_24%,_rgba(31,111,99,.10),_transparent_38%)]"
+          className="landing-glow pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_24%,_rgba(31,111,99,.10),_transparent_38%)]"
         />
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:px-10 lg:pb-28 lg:pt-20">
           <div className="relative z-10 max-w-2xl">
-            <span className="page-eyebrow inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2 shadow-sm">
+            <span className="landing-enter page-eyebrow inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2 shadow-sm">
               <Sparkles size={14} aria-hidden="true" /> Made for university exam
               prep
             </span>
-            <h1 className="mt-6 text-[42px] font-semibold leading-[1.06] tracking-[-.055em] text-ink sm:text-6xl lg:text-[66px]">
+            <h1 className="landing-enter landing-delay-1 mt-6 text-[42px] font-semibold leading-[1.06] tracking-[-.055em] text-ink sm:text-6xl lg:text-[66px]">
               Make your next exam feel{" "}
               <span className="text-brand">more manageable.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="landing-enter landing-delay-2 mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               Bring your courses, revision plan, flashcards and progress into
               one calm study space. Start small and shape it around your real
               week.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="landing-enter landing-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/signup" className="button-primary px-6">
                 Create my study space{" "}
                 <ArrowRight size={17} aria-hidden="true" />
@@ -330,7 +173,7 @@ export default function Home() {
                 See how it works
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-muted">
+            <div className="landing-enter landing-delay-3 mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <Check size={14} className="text-brand" aria-hidden="true" />{" "}
                 Start with one subject
@@ -361,7 +204,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <ProductPreview />
+          <LandingPreview />
         </div>
       </section>
 
