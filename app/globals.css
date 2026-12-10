@@ -59,6 +59,29 @@ html {
 .landing-float {
   animation: landing-float 6s ease-in-out 700ms infinite;
 }
+.landing-tilt-card {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+.landing-tilt-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.48),
+    transparent 36%
+  );
+  content: "";
+  opacity: 0.55;
+  pointer-events: none;
+}
+.landing-tilt-layer {
+  transform: translateZ(14px);
+}
 .landing-glow {
   animation: landing-glow 7s ease-in-out infinite;
 }
@@ -139,6 +162,12 @@ button:disabled {
   .landing-float,
   .landing-glow {
     animation: none !important;
+  }
+  .landing-tilt-card,
+  .landing-tilt-layer {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
   }
 }
 html.dark body {
