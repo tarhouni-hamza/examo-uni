@@ -142,20 +142,25 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative isolate border-b border-black/5">
+      <section className="landing-hero relative isolate overflow-hidden border-b border-white/10 bg-[#080b14] text-white">
         <div
           aria-hidden="true"
-          className="landing-glow pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_24%,_rgba(27,67,50,.10),_transparent_38%)]"
+          className="landing-glow pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_76%_25%,_rgba(58,77,255,.26),_transparent_36%),radial-gradient(ellipse_at_25%_100%,_rgba(53,70,180,.16),_transparent_42%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="landing-hero-grid pointer-events-none absolute inset-0 -z-10 opacity-30"
         />
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:px-10 lg:pb-28 lg:pt-20">
           <div className="relative z-10 max-w-2xl">
-            <span className="landing-enter page-eyebrow inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2 shadow-sm">
+            <span className="landing-enter inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-3.5 py-2 text-[11px] font-semibold tracking-[.16em] text-indigo-200 shadow-sm">
               BUILT FOR UNIVERSITY EXAMS
             </span>
-            <h1 className="landing-enter landing-delay-1 mt-6 max-w-[15ch] text-[42px] font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[66px]">
-              Turn your syllabus into a daily study plan.
+            <h1 className="landing-enter landing-delay-1 mt-6 max-w-[15ch] text-[42px] font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[66px]">
+              Turn your syllabus into a{" "}
+              <span className="landing-title-glow">daily study plan.</span>
             </h1>
-            <p className="landing-enter landing-delay-2 mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="landing-enter landing-delay-2 mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
               Organize your courses, schedule realistic revision sessions, and
               track active recall—all in one calm workspace built around your
               real week.
@@ -163,25 +168,33 @@ export default function Home() {
             <div className="landing-enter landing-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/signup"
-                className="button-primary px-6 active:scale-[0.98] duration-200 ease-out motion-reduce:transition-none"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#4057ff] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(64,87,255,.32)] transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#5368ff] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               >
                 Start planning for free{" "}
                 <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
               <a
                 href="#how-it-works"
-                className="button-secondary px-6 active:scale-[0.98] duration-200 ease-out motion-reduce:transition-none"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[.04] px-6 py-3 text-sm font-semibold text-white transition duration-200 ease-out hover:border-white/40 hover:bg-white/[.08] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               >
                 See how it works
               </a>
             </div>
-            <div className="landing-enter landing-delay-3 mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-muted">
+            <div className="landing-enter landing-delay-3 mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-300">
               <span className="inline-flex items-center gap-1.5">
-                <Check size={14} className="text-brand" aria-hidden="true" />{" "}
+                <Check
+                  size={14}
+                  className="text-indigo-300"
+                  aria-hidden="true"
+                />{" "}
                 Start with one subject
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check size={14} className="text-brand" aria-hidden="true" />{" "}
+                <Check
+                  size={14}
+                  className="text-indigo-300"
+                  aria-hidden="true"
+                />{" "}
                 Free plan available
               </span>
             </div>

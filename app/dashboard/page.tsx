@@ -167,29 +167,33 @@ export default async function Dashboard() {
           value={String(subjectCount)}
           detail={`${subjects.reduce((total, subject) => total + subject.chapters.length, 0)} chapters across your courses`}
           Icon={BookOpen}
+          tone="blue"
         />
         <StatCard
           label="Flashcards due"
           value={String(flashcardsDue)}
           detail="Ready for a quick review"
           Icon={Brain}
+          tone="violet"
         />
         <StatCard
           label="Study time this week"
           value={`${weekMinutes} min`}
           detail="Recorded study sessions · last 7 days"
           Icon={Clock3}
+          tone="green"
         />
         <StatCard
           label="Study streak"
           value={`${streak} ${streak === 1 ? "day" : "days"}`}
           detail="Based on your recorded sessions"
           Icon={Flame}
+          tone="amber"
         />
       </div>
       <section
         aria-labelledby="week-activity-title"
-        className="app-card mt-6 p-5 sm:p-6"
+        className="app-card mt-6 overflow-hidden bg-gradient-to-br from-white via-white to-[#f2f5ff] p-5 sm:p-7"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -211,7 +215,7 @@ export default async function Dashboard() {
         </div>
         <ol
           aria-label="Study minutes by day for the last seven days"
-          className="mt-5 grid grid-cols-7 gap-2 sm:gap-4"
+          className="mt-6 grid grid-cols-7 gap-2 sm:gap-4"
         >
           {weeklyActivity.map((day, index) => {
             const height = day.minutes
@@ -227,11 +231,11 @@ export default async function Dashboard() {
                   {day.minutes ? `${day.minutes}m` : "–"}
                 </span>
                 <div
-                  className="flex h-20 w-full items-end justify-center rounded-xl bg-paper p-1.5"
+                  className="flex h-32 w-full items-end justify-center rounded-2xl bg-slate-100/80 p-1.5 sm:h-40 sm:p-2"
                   aria-hidden="true"
                 >
                   <div
-                    className="w-full max-w-8 rounded-md bg-brand transition-[height]"
+                    className="w-full max-w-10 rounded-t-lg bg-gradient-to-t from-[#3153e8] to-[#75a6ff] shadow-[0_4px_14px_rgba(49,83,232,.2)] transition-[height] duration-500"
                     style={{ height: `${height}%` }}
                   />
                 </div>

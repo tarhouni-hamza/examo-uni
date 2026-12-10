@@ -56,10 +56,7 @@ async function signup(formData: FormData) {
     logSignupDatabaseError("lookup", error);
     redirect("/signup?error=unavailable");
   }
-  if (existingUser?.email.toLowerCase() === email)
-    redirect("/signup?error=email-taken");
-  if (existingUser?.username?.toLowerCase() === username)
-    redirect("/signup?error=username-taken");
+  if (existingUser) redirect("/signup?result=continue");
 
   const passwordHash = await hash(parsed.data.password, 12);
   try {
@@ -91,13 +88,13 @@ async function signup(formData: FormData) {
       "code" in error &&
       error.code === "P2002"
     ) {
-      redirect("/signup?error=taken");
+      redirect("/signup?result=continue");
     }
     logSignupDatabaseError("create", error);
     redirect("/signup?error=unavailable");
   }
 
-  redirect("/login?created=1");
+  redirect("/signup?result=continue");
 }
 
 function logSignupDatabaseError(operation: string, error: unknown) {
@@ -111,12 +108,10 @@ function logSignupDatabaseError(operation: string, error: unknown) {
 export default async function Signup({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; result?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, result } = await searchParams;
   const errorMessages: Record<string, string> = {
-    "email-taken": "An account with this email already exists.",
-    "username-taken": "That username is already in use. Choose another one.",
     taken: "That email or username is already in use. Please choose another.",
     "username-format": "Use 3–24 letters, numbers, or underscores for your username.",
     unavailable:
@@ -128,6 +123,9 @@ export default async function Signup({
   };
   const errorMessage = error
     ? errorMessages[error] ?? "Please check your details and try again."
+    : null;
+  const resultMessage = result === "continue"
+    ? "If these details are new, your account is ready. If you already have an account, log in with it."
     : null;
 
   return (
@@ -141,12 +139,12 @@ export default async function Signup({
         <p className="mt-2 text-sm text-muted">
           Start building a study system that works for you.
         </p>
-        {errorMessage && (
+        {(errorMessage || resultMessage) && (
           <p
-            role="alert"
-            className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700"
+            role={errorMessage ? "alert" : "status"}
+            className={`mt-4 rounded-xl p-3 text-sm ${errorMessage ? "bg-red-50 text-red-700" : "bg-blue-50 text-blue-800"}`}
           >
-            {errorMessage}
+            {errorMessage || resultMessage}
           </p>
         )}
         <form action={signup} className="mt-7 space-y-4">
