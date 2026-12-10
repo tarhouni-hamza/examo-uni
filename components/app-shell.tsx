@@ -6,6 +6,7 @@ import { AppHeaderActions } from "@/components/app-header-actions";
 import { MobileNav } from "@/components/mobile-nav";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { WorkspaceHeaderLabel } from "@/components/workspace-header-label";
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
@@ -65,11 +66,14 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-paper lg:flex">
       <Sidebar />
       <div className="min-w-0 flex-1">
+        <a
+          href="#main-content"
+          className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-brand shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to main content
+        </a>
         <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-black/5 bg-white/90 px-5 backdrop-blur md:px-9">
-          <div className="text-sm text-muted">
-            Your learning space <span className="mx-2 text-black/20">/</span>
-            <span className="font-medium text-ink">Examo</span>
-          </div>
+          <WorkspaceHeaderLabel />
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             <AppHeaderActions
@@ -86,7 +90,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </header>
-        <main className="mx-auto max-w-[1440px] px-5 pb-24 pt-5 md:p-9">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto max-w-[1440px] px-5 pb-28 pt-5 focus:outline-none md:px-9 md:pb-28 md:pt-9 lg:pb-9"
+        >
           {children}
         </main>
         <MobileNav />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Check, Circle, Clock3 } from "lucide-react";
 
 export type DashboardTask = {
@@ -42,9 +43,20 @@ export function TaskList({ initialTasks }: { initialTasks: DashboardTask[] }) {
 
   if (!tasks.length) {
     return (
-      <div className="rounded-xl bg-paper px-4 py-5 text-sm text-muted">
-        No study tasks yet. Add a subject and create a revision plan to see your
-        tasks here.
+      <div className="rounded-xl bg-paper px-4 py-5">
+        <p className="text-sm text-muted">
+          Nothing is scheduled yet. Build a revision plan to turn your subjects
+          into manageable study sessions.
+        </p>
+        <Link
+          href="/onboarding"
+          className="mt-3 inline-flex min-h-10 items-center rounded-lg font-semibold text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          Build a study plan{" "}
+          <span aria-hidden="true" className="ml-1">
+            →
+          </span>
+        </Link>
       </div>
     );
   }
@@ -71,7 +83,9 @@ export function TaskList({ initialTasks }: { initialTasks: DashboardTask[] }) {
             >
               {task.title}
             </span>
-            <span className="mt-1 block text-xs text-muted">{task.subject}</span>
+            <span className="mt-1 block text-xs text-muted">
+              {task.subject}
+            </span>
           </span>
           <span className="flex items-center gap-1 text-xs text-muted">
             <Clock3 size={13} />

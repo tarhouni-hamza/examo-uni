@@ -27,10 +27,14 @@ const items = [
   ["Progress", "/progress", ChartNoAxesCombined],
   ["Study groups", "/groups", Users],
 ] as const;
+const secondaryItems = [
+  ["Settings", "/settings", Settings],
+  ["Plans", "/pricing", CreditCard],
+] as const;
 export function Sidebar() {
   const path = usePathname();
   return (
-    <aside className="hidden w-64 shrink-0 border-r border-black/5 bg-white px-5 py-7 lg:block">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r border-black/5 bg-white px-5 py-7 lg:block">
       <Link href="/dashboard" className="mb-10 flex items-center gap-3 px-2">
         <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand text-white">
           <GraduationCap size={22} />
@@ -42,33 +46,37 @@ export function Sidebar() {
       <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[.16em] text-muted">
         Workspace
       </p>
-      <nav className="space-y-1">
-        {items.map(([label, href, Icon]) => (
-          <Link
-            key={href}
-            href={href}
-            className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${path === href ? "bg-brand-soft text-brand-dark" : "text-muted hover:bg-paper hover:text-ink"}`}
-          >
-            <Icon size={18} />
-            {label}
-          </Link>
-        ))}
+      <nav aria-label="Workspace navigation" className="space-y-1">
+        {items.map(([label, href, Icon]) => {
+          const active = path === href || path.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${active ? "bg-brand-soft text-brand-dark" : "text-muted hover:bg-paper hover:text-ink"}`}
+            >
+              <Icon size={18} aria-hidden="true" />
+              {label}
+            </Link>
+          );
+        })}
       </nav>
       <div className="mt-10 border-t border-black/5 pt-5">
-        <Link
-          href="/settings"
-          className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted hover:bg-paper"
-        >
-          <Settings size={18} />
-          Settings
-        </Link>
-        <Link
-          href="/pricing"
-          className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted hover:bg-paper"
-        >
-          <CreditCard size={18} />
-          Plans
-        </Link>
+        {secondaryItems.map(([label, href, Icon]) => {
+          const active = path === href || path.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${active ? "bg-brand-soft font-medium text-brand-dark" : "text-muted hover:bg-paper hover:text-ink"}`}
+            >
+              <Icon size={18} aria-hidden="true" />
+              {label}
+            </Link>
+          );
+        })}
       </div>
       <div className="mt-12 rounded-2xl bg-brand-soft p-4">
         <div className="mb-2 flex items-center gap-2 text-brand-dark">

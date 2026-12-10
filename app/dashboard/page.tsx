@@ -14,43 +14,62 @@ import {
   AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
+
+function dayKeyInZone(date: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value ?? "00";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 export default async function Dashboard() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
   const now = new Date();
-  const weekStart = new Date(now);
-  weekStart.setDate(weekStart.getDate() - 6);
-  weekStart.setHours(0, 0, 0, 0);
   const recentWindow = new Date(now);
   recentWindow.setDate(recentWindow.getDate() - 30);
-  const [user, subjects, subjectCount, flashcardsDue, studySessions, planTasks] =
-    await Promise.all([
-      prisma.user.findUnique({
-        where: { id: session.user.id },
-        select: { name: true },
-      }),
-      prisma.subject.findMany({
-        where: { userId: session.user.id, deletedAt: null },
-        include: { chapters: { include: { topics: true } } },
-        take: 5,
-      }),
-      prisma.subject.count({
-        where: { userId: session.user.id, deletedAt: null },
-      }),
-      prisma.flashcard.count({
-        where: { userId: session.user.id, dueAt: { lte: new Date() } },
-      }),
-      prisma.studySession.findMany({
-        where: { userId: session.user.id, startedAt: { gte: recentWindow } },
-        select: { startedAt: true, durationMinutes: true },
-      }),
-      prisma.studyTask.findMany({
-        where: { plan: { userId: session.user.id }, status: "TODO" },
-        include: { chapter: { include: { subject: { select: { name: true } } } } },
-        orderBy: [{ scheduledFor: "asc" }, { priority: "asc" }],
-        take: 3,
-      }),
-    ]);
+  const [
+    user,
+    subjects,
+    subjectCount,
+    flashcardsDue,
+    studySessions,
+    planTasks,
+  ] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { name: true, profile: { select: { timezone: true } } },
+    }),
+    prisma.subject.findMany({
+      where: { userId: session.user.id, deletedAt: null },
+      include: { chapters: { include: { topics: true } } },
+      orderBy: { createdAt: "asc" },
+      take: 5,
+    }),
+    prisma.subject.count({
+      where: { userId: session.user.id, deletedAt: null },
+    }),
+    prisma.flashcard.count({
+      where: { userId: session.user.id, dueAt: { lte: new Date() } },
+    }),
+    prisma.studySession.findMany({
+      where: { userId: session.user.id, startedAt: { gte: recentWindow } },
+      select: { startedAt: true, durationMinutes: true },
+    }),
+    prisma.studyTask.findMany({
+      where: { plan: { userId: session.user.id }, status: "TODO" },
+      include: {
+        chapter: { include: { subject: { select: { name: true } } } },
+      },
+      orderBy: [{ scheduledFor: "asc" }, { priority: "asc" }],
+      take: 3,
+    }),
+  ]);
   const dashboardTasks: DashboardTask[] = planTasks.map((task) => ({
     id: task.id,
     title: task.title,
@@ -58,23 +77,49 @@ export default async function Dashboard() {
     durationMinutes: task.durationMinutes,
     completed: false,
   }));
-  const weekMinutes = studySessions
-    .filter((studySession) => studySession.startedAt >= weekStart)
-    .reduce((total, studySession) => total + studySession.durationMinutes, 0);
+  const timezone = user?.profile?.timezone || "Africa/Tunis";
+  const todayKey = dayKeyInZone(now, timezone);
+  const weekStartDate = new Date(`${todayKey}T00:00:00.000Z`);
+  weekStartDate.setUTCDate(weekStartDate.getUTCDate() - 6);
+  const weekStartKey = weekStartDate.toISOString().slice(0, 10);
+  const minutesByDay = new Map<string, number>();
+  studySessions.forEach((studySession) => {
+    const key = dayKeyInZone(studySession.startedAt, timezone);
+    minutesByDay.set(
+      key,
+      (minutesByDay.get(key) ?? 0) + studySession.durationMinutes,
+    );
+  });
+  const weekMinutes = [...minutesByDay.entries()]
+    .filter(([key]) => key >= weekStartKey && key <= todayKey)
+    .reduce((total, [, minutes]) => total + minutes, 0);
+  const weeklyActivity = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(weekStartDate);
+    date.setUTCDate(date.getUTCDate() + index);
+    const key = date.toISOString().slice(0, 10);
+    return {
+      label: new Intl.DateTimeFormat("en", {
+        weekday: "short",
+        timeZone: "UTC",
+      }).format(date),
+      minutes: minutesByDay.get(key) ?? 0,
+    };
+  });
+  const activeDays = weeklyActivity.filter((day) => day.minutes > 0).length;
+  const maxDailyMinutes = Math.max(30, ...weeklyActivity.map((d) => d.minutes));
   const studiedDays = new Set(
     studySessions.map((studySession) =>
-      studySession.startedAt.toISOString().slice(0, 10),
+      dayKeyInZone(studySession.startedAt, timezone),
     ),
   );
-  const today = new Date();
-  today.setUTCHours(0, 0, 0, 0);
-  if (!studiedDays.has(today.toISOString().slice(0, 10))) {
-    today.setUTCDate(today.getUTCDate() - 1);
+  const streakDate = new Date(`${todayKey}T00:00:00.000Z`);
+  if (!studiedDays.has(todayKey)) {
+    streakDate.setUTCDate(streakDate.getUTCDate() - 1);
   }
   let streak = 0;
-  while (studiedDays.has(today.toISOString().slice(0, 10))) {
+  while (studiedDays.has(streakDate.toISOString().slice(0, 10))) {
     streak += 1;
-    today.setUTCDate(today.getUTCDate() - 1);
+    streakDate.setUTCDate(streakDate.getUTCDate() - 1);
   }
   const firstName = user?.name?.split(" ")[0] || "there";
   return (
@@ -97,13 +142,23 @@ export default async function Dashboard() {
               : "Start by adding your first subject. Your plan can grow as you go."}
           </p>
         </div>
-        <Link
-          href="/subjects"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
-        >
-          {subjects.length ? "Manage subjects" : "Add your first subject"}
-          <ArrowRight size={16} />
-        </Link>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          {subjects.length > 0 && (
+            <Link
+              href="/study-session"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              Start a 25-minute session <ArrowRight size={16} />
+            </Link>
+          )}
+          <Link
+            href="/subjects"
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${subjects.length > 0 ? "border border-black/10 bg-white text-ink hover:bg-paper" : "bg-brand text-white hover:bg-brand-dark"}`}
+          >
+            {subjects.length ? "Manage subjects" : "Add your first subject"}
+            {subjects.length === 0 && <ArrowRight size={16} />}
+          </Link>
+        </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -131,6 +186,60 @@ export default async function Dashboard() {
           Icon={Flame}
         />
       </div>
+      <section
+        aria-labelledby="week-activity-title"
+        className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-6"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 id="week-activity-title" className="font-semibold">
+              Your week
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              {activeDays > 0
+                ? `${weekMinutes} minutes studied across ${activeDays} of 7 days.`
+                : "Start a focused session and your activity will appear here."}
+            </p>
+          </div>
+          <Link
+            href="/progress"
+            className="inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-brand transition-colors hover:bg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            View progress <ArrowRight size={15} />
+          </Link>
+        </div>
+        <ol
+          aria-label="Study minutes by day for the last seven days"
+          className="mt-5 grid grid-cols-7 gap-2 sm:gap-4"
+        >
+          {weeklyActivity.map((day, index) => {
+            const height = day.minutes
+              ? Math.max(10, Math.round((day.minutes / maxDailyMinutes) * 100))
+              : 3;
+            return (
+              <li
+                key={`${day.label}-${index}`}
+                className="flex min-w-0 flex-col items-center gap-2"
+                aria-label={`${day.label}: ${day.minutes} minutes`}
+              >
+                <span className="text-xs font-medium tabular-nums text-muted">
+                  {day.minutes ? `${day.minutes}m` : "–"}
+                </span>
+                <div
+                  className="flex h-20 w-full items-end justify-center rounded-xl bg-paper p-1.5"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="w-full max-w-8 rounded-md bg-brand transition-[height]"
+                    style={{ height: `${height}%` }}
+                  />
+                </div>
+                <span className="text-xs text-muted">{day.label}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
       <div className="mt-7 grid gap-6 xl:grid-cols-[1.45fr_1fr]">
         <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-7">
           <div className="mb-4 flex items-center justify-between">
@@ -141,7 +250,8 @@ export default async function Dashboard() {
               </p>
             </div>
             <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-dark">
-              {planTasks.length} upcoming {planTasks.length === 1 ? "task" : "tasks"}
+              {planTasks.length} upcoming{" "}
+              {planTasks.length === 1 ? "task" : "tasks"}
             </span>
           </div>
           <TaskList initialTasks={dashboardTasks} />
