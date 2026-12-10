@@ -149,6 +149,7 @@ export default async function AdminDashboard() {
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Examo admin
             </h1>
+            <p className="mt-2 text-sm text-blue-100">Signed in as {session.user.email}</p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-blue-100 sm:text-base">
               A live view of registrations and successful account activity.
             </p>

@@ -72,6 +72,7 @@ export default async function Login({
               type="email"
               autoComplete="email"
               required
+              defaultValue={destination === "/admin" ? process.env.ADMIN_EMAIL ?? "" : ""}
               className="mt-2 w-full rounded-xl border border-black/10 px-4 py-3"
             />
           </label>

@@ -7,6 +7,7 @@ import {
   ChartNoAxesCombined,
   Check,
   GraduationCap,
+  ShieldCheck,
 } from "lucide-react";
 
 const features = [
@@ -125,6 +126,13 @@ export default function Home() {
             </a>
           </nav>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <Link
+              href="/admin"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[.06] px-3 text-sm font-semibold text-slate-200 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              <ShieldCheck size={15} aria-hidden="true" />
+              Admin
+            </Link>
             <Link
               href="/login"
               className="hidden min-h-10 items-center rounded-xl px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:inline-flex"
