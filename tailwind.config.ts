@@ -15,8 +15,8 @@ export default {
         },
       },
       boxShadow: {
-        soft: "0 10px 34px rgba(20,50,44,.055)",
-        lift: "0 24px 70px rgba(20,50,44,.12)",
+        soft: "0 10px 34px rgba(28,39,95,.055)",
+        lift: "0 24px 70px rgba(28,39,95,.16)",
       },
     },
   },

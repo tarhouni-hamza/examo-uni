@@ -8,7 +8,7 @@ export function ProgressBar({
   const safe = Math.max(0, Math.min(100, value));
   return (
     <div
-      className={`h-2 overflow-hidden rounded-full bg-[#edf1ee] ${className}`}
+      className={`h-2 overflow-hidden rounded-full bg-[#edf0ff] ${className}`}
       role="progressbar"
       aria-valuenow={safe}
       aria-valuemin={0}

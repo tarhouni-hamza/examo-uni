@@ -13,10 +13,10 @@ export function StatCard({
   tone: "blue" | "green" | "amber" | "violet";
 }) {
   const tones = {
-    blue: "border-sky-100 bg-sky-50/80 text-sky-700",
-    green: "border-emerald-100 bg-emerald-50/80 text-emerald-700",
-    amber: "border-amber-100 bg-amber-50/80 text-amber-700",
-    violet: "border-violet-100 bg-violet-50/80 text-violet-700",
+    blue: "border-blue-100 bg-blue-50/80 text-blue-700",
+    green: "border-sky-100 bg-sky-50/80 text-sky-700",
+    amber: "border-indigo-100 bg-indigo-50/80 text-indigo-700",
+    violet: "border-[#dce3ff] bg-[#f3f5ff] text-[#4b57c8]",
   };
   return (
     <div

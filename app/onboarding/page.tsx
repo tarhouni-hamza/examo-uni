@@ -14,6 +14,7 @@ async function addSubject(data: FormData) {
     data: {
       userId: session.user.id,
       name,
+      color: "#4057ff",
       examDate: date ? new Date(date) : null,
       weight: Number(data.get("weight") || 1),
     },

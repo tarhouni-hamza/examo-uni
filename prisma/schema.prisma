@@ -137,7 +137,7 @@ model Subject {
   userId        String         @db.Uuid
   universityId  String?        @db.Uuid
   name          String
-  color         String         @default("#287c70")
+  color         String         @default("#4057ff")
   examDate      DateTime?
   weight        Float          @default(1)
   createdAt     DateTime       @default(now())

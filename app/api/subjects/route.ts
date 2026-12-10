@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   const subject = await prisma.subject.create({
-    data: { ...parsed.data, userId: session.user.id },
+    data: { ...parsed.data, userId: session.user.id, color: "#4057ff" },
   });
   return NextResponse.json({ subject }, { status: 201 });
 }

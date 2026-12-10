@@ -72,7 +72,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         >
           Skip to main content
         </a>
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-black/5 bg-white/85 px-4 shadow-[0_1px_8px_rgba(20,50,44,.025)] backdrop-blur-xl sm:px-6 md:h-[72px] md:px-9">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-black/5 bg-white/85 px-4 shadow-[0_1px_8px_rgba(28,39,95,.035)] backdrop-blur-xl sm:px-6 md:h-[72px] md:px-9">
           <WorkspaceHeaderLabel />
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />

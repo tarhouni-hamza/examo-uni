@@ -104,7 +104,7 @@ export default function Home() {
         }}
       />
 
-      <header className="sticky top-0 z-50 border-b border-emerald-950/5 bg-[#F6F8F7]/85 backdrop-blur-md transition-all">
+      <header className="sticky top-0 z-50 border-b border-blue-950/5 bg-[#f7f8ff]/90 backdrop-blur-md transition-all">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <Logo />
           <nav
@@ -205,9 +205,9 @@ export default function Home() {
 
       <section
         aria-label="Study methods"
-        className="border-b border-emerald-950/5 bg-white"
+        className="border-b border-blue-950/5 bg-white"
       >
-        <div className="mx-auto grid max-w-7xl divide-y divide-emerald-950/5 px-5 py-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-10">
+        <div className="mx-auto grid max-w-7xl divide-y divide-blue-950/5 px-5 py-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-10">
           <article className="py-4 md:px-6 md:py-2 md:first:pl-0">
             <h2 className="text-sm font-semibold text-ink">
               Spaced Repetition
@@ -251,7 +251,7 @@ export default function Home() {
             {features.map((feature, index) => (
               <article
                 key={feature.title}
-                className="group rounded-2xl border border-black/[.07] bg-[#fbfcfb] p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/25 hover:bg-white hover:shadow-soft active:scale-[0.99] motion-reduce:transition-none sm:p-7"
+                className="group rounded-2xl border border-black/[.07] bg-[#fbfcff] p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/25 hover:bg-white hover:shadow-soft active:scale-[0.99] motion-reduce:transition-none sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-transform group-hover:scale-105">
@@ -357,7 +357,7 @@ export default function Home() {
       </section>
 
       <section className="bg-white px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#163A2C] px-6 py-12 text-white shadow-lift sm:rounded-[32px] sm:px-12 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#263fd9] px-6 py-12 text-white shadow-lift sm:rounded-[32px] sm:px-12 sm:py-16 lg:px-16">
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-28 h-80 w-80 rounded-full border border-white/10"
@@ -367,7 +367,7 @@ export default function Home() {
             className="absolute -right-1 -top-16 h-56 w-56 rounded-full border border-white/10"
           />
           <div className="relative max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#b5e0d1]">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#dbe2ff]">
               One clear next step
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">
@@ -379,7 +379,7 @@ export default function Home() {
             </p>
             <Link
               href="/signup"
-              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#163A2C] transition duration-200 ease-out hover:bg-[#e7f1ed] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#263fd9] transition duration-200 ease-out hover:bg-[#eef0ff] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
             >
               Start planning for free{" "}
               <ArrowUpRight size={16} aria-hidden="true" />

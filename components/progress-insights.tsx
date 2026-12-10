@@ -94,18 +94,18 @@ export function ProgressInsights({
                   data={daily}
                   margin={{ top: 8, right: 10, left: -18, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="#e8eeea" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#e7ebf5" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="day"
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 11, fill: "#74817b" }}
+                    tick={{ fontSize: 11, fill: "#77819c" }}
                   />
                   <YAxis
                     allowDecimals={false}
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 11, fill: "#74817b" }}
+                    tick={{ fontSize: 11, fill: "#77819c" }}
                   />
                   <Tooltip
                     formatter={(value) => [`${value} min`, "Study time"]}
@@ -113,9 +113,9 @@ export function ProgressInsights({
                   <Line
                     type="monotone"
                     dataKey="minutes"
-                    stroke="#1f6f63"
+                    stroke="#4057ff"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#1f6f63" }}
+                    dot={{ r: 4, fill: "#4057ff" }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>
@@ -143,12 +143,12 @@ export function ProgressInsights({
                   data={mastery}
                   margin={{ top: 8, right: 10, left: -18, bottom: 4 }}
                 >
-                  <CartesianGrid stroke="#e8eeea" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#e7ebf5" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="subject"
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 10, fill: "#74817b" }}
+                    tick={{ fontSize: 10, fill: "#77819c" }}
                     interval={0}
                     angle={-15}
                     textAnchor="end"
@@ -158,13 +158,13 @@ export function ProgressInsights({
                     domain={[0, 100]}
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fontSize: 11, fill: "#74817b" }}
+                    tick={{ fontSize: 11, fill: "#77819c" }}
                     unit="%"
                   />
                   <Tooltip formatter={(value) => [`${value}%`, "Mastery"]} />
                   <Bar
                     dataKey="mastery"
-                    fill="#1f6f63"
+                    fill="#4057ff"
                     radius={[7, 7, 0, 0]}
                     maxBarSize={54}
                   />

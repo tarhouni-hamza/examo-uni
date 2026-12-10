@@ -3,12 +3,12 @@
 @tailwind utilities;
 :root {
   color-scheme: light;
-  --ink: 23 33 31;
-  --muted: 93 108 103;
-  --paper: 246 248 247;
-  --brand: 22 58 44;
-  --brand-dark: 27 67 50;
-  --brand-soft: 229 242 237;
+  --ink: 24 31 61;
+  --muted: 91 102 132;
+  --paper: 247 248 255;
+  --brand: 64 87 255;
+  --brand-dark: 49 73 238;
+  --brand-soft: 237 241 255;
 }
 * {
   box-sizing: border-box;
@@ -223,42 +223,54 @@ html.dark body {
 }
 html.dark {
   color-scheme: dark;
-  --ink: 237 245 241;
-  --muted: 165 181 174;
-  --paper: 17 26 24;
-  --brand: 22 58 44;
-  --brand-dark: 27 67 50;
-  --brand-soft: 32 60 53;
+  --ink: 238 242 255;
+  --muted: 166 177 211;
+  --paper: 14 18 38;
+  --brand: 64 87 255;
+  --brand-dark: 165 180 255;
+  --brand-soft: 35 43 76;
 }
 html.dark .bg-white {
-  background: #182320;
+  background: #151a30;
 }
 html.dark .text-brand-dark {
-  color: #a0dcc7;
+  color: #c3ccff;
 }
 html.dark .text-brand {
-  color: #91dbc2;
+  color: #aab8ff;
 }
 html.dark :focus-visible {
-  outline-color: #8bd5b9;
+  outline-color: #aab8ff;
 }
 html.dark ::selection {
-  background: #275449;
+  background: #303d78;
   color: #ffffff;
 }
 html.dark .border-black\/5,
 html.dark .border-black\/10 {
-  border-color: rgba(220, 240, 230, 0.12);
+  border-color: rgba(220, 225, 255, 0.12);
 }
-html.dark .bg-\[\#eaf3ef\] {
-  background: #203c35;
+html.dark .landing-device-frame .bg-white {
+  background: #ffffff;
 }
-html.dark .bg-\[\#f0f6f3\] {
-  background: #203c35;
+html.dark .landing-device-frame .text-blue-950 {
+  color: #172554;
+}
+html.dark .landing-device-frame .text-blue-900 {
+  color: #1e3a8a;
+}
+html.dark .landing-device-frame .text-blue-800 {
+  color: #1e40af;
+}
+html.dark .landing-device-frame .bg-blue-50 {
+  background: #eff6ff;
+}
+html.dark .landing-device-frame .bg-indigo-50 {
+  background: #eef2ff;
 }
 html.dark input,
 html.dark select {
-  background: #182320;
-  color: #edf5f1;
-  border-color: rgba(220, 240, 230, 0.2);
+  background: #151a30;
+  color: #eef2ff;
+  border-color: rgba(220, 225, 255, 0.2);
 }

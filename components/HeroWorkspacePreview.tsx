@@ -111,22 +111,22 @@ export default function HeroWorkspacePreview() {
           aria-label="Interactive Examo workspace preview"
           className="relative mx-auto w-full rounded-[16px] bg-white p-3 shadow-inner sm:rounded-[20px] sm:p-5"
         >
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-950/5 pb-4">
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-950/5 pb-4">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-900">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-blue-700">
                 <BookOpen size={19} aria-hidden="true" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-emerald-950">
+                <p className="text-sm font-semibold text-blue-950">
                   My study space
                 </p>
-                <p className="mt-0.5 text-xs font-medium text-emerald-900/50">
+                <p className="mt-0.5 text-xs font-medium text-blue-900/50">
                   Fall Semester · Week 6
                 </p>
               </div>
             </div>
             <div
-              className="flex items-center gap-1 rounded-xl bg-[#F6F8F7] p-1"
+              className="flex items-center gap-1 rounded-xl bg-[#f7f8ff] p-1"
               role="group"
               aria-label="Preview sections"
             >
@@ -136,7 +136,7 @@ export default function HeroWorkspacePreview() {
                   type="button"
                   aria-pressed={activeTab === tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`min-h-9 rounded-lg px-2.5 text-[11px] font-semibold transition duration-200 ease-out active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800 motion-reduce:transition-none sm:px-3 sm:text-xs ${activeTab === tab ? "bg-white text-emerald-950 shadow-sm" : "text-emerald-900/55 hover:text-emerald-950"}`}
+                  className={`min-h-9 rounded-lg px-2.5 text-[11px] font-semibold transition duration-200 ease-out active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 motion-reduce:transition-none sm:px-3 sm:text-xs ${activeTab === tab ? "bg-white text-blue-950 shadow-sm" : "text-blue-900/55 hover:text-blue-950"}`}
                 >
                   {tab}
                 </button>
@@ -147,18 +147,18 @@ export default function HeroWorkspacePreview() {
           <div className="landing-tilt-layer pt-5" aria-live="polite">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-emerald-900/50">
+                <p className="text-xs font-medium uppercase tracking-wider text-blue-900/50">
                   {activeTab}
                 </p>
-                <h2 className="mt-1 text-lg font-semibold tracking-tight text-emerald-950 sm:text-xl">
+                <h2 className="mt-1 text-lg font-semibold tracking-tight text-blue-950 sm:text-xl">
                   {view.title}
                 </h2>
-                <p className="mt-1 text-xs leading-5 text-emerald-900/60">
+                <p className="mt-1 text-xs leading-5 text-blue-900/60">
                   {view.description}
                 </p>
               </div>
               <p
-                className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold tabular-nums text-amber-700"
+                className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-semibold tabular-nums text-indigo-700"
                 role="status"
                 aria-live="polite"
               >
@@ -173,26 +173,26 @@ export default function HeroWorkspacePreview() {
                 return (
                   <li key={task.id}>
                     <label
-                      className={`group flex min-h-[62px] cursor-pointer items-center gap-3 rounded-xl bg-[#F6F8F7] px-3 py-2.5 ring-1 ring-emerald-950/5 transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-white hover:ring-emerald-900/15 active:scale-[0.99] motion-reduce:transition-none sm:px-4 ${isComplete ? "bg-amber-50/60" : ""}`}
+                      className={`group flex min-h-[62px] cursor-pointer items-center gap-3 rounded-xl bg-[#f7f8ff] px-3 py-2.5 ring-1 ring-blue-950/5 transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-white hover:ring-blue-900/15 active:scale-[0.99] motion-reduce:transition-none sm:px-4 ${isComplete ? "bg-indigo-50/60" : ""}`}
                     >
                       <input
                         type="checkbox"
                         checked={isComplete}
                         onChange={() => toggleTask(task.id)}
                         aria-label={`${isComplete ? "Mark incomplete" : "Mark complete"}: ${task.title}`}
-                        className="h-4 w-4 shrink-0 cursor-pointer accent-amber-600 transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 motion-reduce:transition-none"
+                        className="h-4 w-4 shrink-0 cursor-pointer accent-indigo-600 transition duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 motion-reduce:transition-none"
                       />
                       <span className="min-w-0 flex-1">
                         <span
-                          className={`relative block truncate text-xs font-semibold text-emerald-950 transition-colors duration-200 ease-out after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:origin-left after:bg-amber-600 after:transition-transform after:duration-200 after:ease-out after:content-[''] motion-reduce:after:transition-none sm:text-sm ${isComplete ? "text-emerald-900/45 after:scale-x-100" : "after:scale-x-0"}`}
+                          className={`relative block truncate text-xs font-semibold text-blue-950 transition-colors duration-200 ease-out after:absolute after:left-0 after:top-1/2 after:h-px after:w-full after:origin-left after:bg-indigo-600 after:transition-transform after:duration-200 after:ease-out after:content-[''] motion-reduce:after:transition-none sm:text-sm ${isComplete ? "text-blue-900/45 after:scale-x-100" : "after:scale-x-0"}`}
                         >
                           {task.title}
                         </span>
-                        <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-emerald-900/50">
+                        <span className="mt-1 block text-[10px] font-medium uppercase tracking-wider text-blue-900/50">
                           {task.course}
                         </span>
                       </span>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium tabular-nums text-emerald-900/55">
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium tabular-nums text-blue-900/55">
                         <Clock3 size={13} aria-hidden="true" /> {task.minutes}{" "}
                         min
                       </span>
@@ -203,7 +203,7 @@ export default function HeroWorkspacePreview() {
             </ul>
             {completedCount === tasks.length && (
               <p
-                className="mt-3 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900"
+                className="mt-3 rounded-xl bg-blue-50 px-3 py-2 text-xs font-medium text-blue-800"
                 role="status"
               >
                 Nice work — that&apos;s{" "}
@@ -215,21 +215,21 @@ export default function HeroWorkspacePreview() {
 
           <div className="landing-tilt-layer mt-4 grid items-stretch gap-3 sm:grid-cols-2">
             <section
-              className="flex min-h-[174px] flex-col rounded-xl bg-[#F6F8F7] p-5 ring-1 ring-emerald-950/5"
+              className="flex min-h-[174px] flex-col rounded-xl bg-[#f7f8ff] p-5 ring-1 ring-blue-950/5"
               aria-label="Weekly Study Activity"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-xs font-semibold text-emerald-950">
+                  <h3 className="text-xs font-semibold text-blue-950">
                     Weekly Study Activity
                   </h3>
-                  <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-emerald-900/50">
+                  <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-blue-900/50">
                     Hours planned
                   </p>
                 </div>
                 <CalendarDays
                   size={16}
-                  className="text-emerald-900/50"
+                  className="text-blue-700/60"
                   aria-hidden="true"
                 />
               </div>
@@ -249,14 +249,14 @@ export default function HeroWorkspacePreview() {
                       key={`${day}-${index}`}
                       className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5"
                     >
-                      <div className="flex h-full w-full items-end justify-center rounded-md bg-emerald-900/5 p-1">
+                      <div className="flex h-full w-full items-end justify-center rounded-md bg-blue-900/5 p-1">
                         <div
-                          className={`w-full max-w-6 rounded-sm transition-[height,background-color] duration-300 ease-out motion-reduce:transition-none ${active ? "bg-amber-500" : "bg-emerald-800/60"}`}
+                          className={`w-full max-w-6 rounded-sm transition-[height,background-color] duration-300 ease-out motion-reduce:transition-none ${active ? "bg-indigo-500" : "bg-blue-600/65"}`}
                           style={{ height: `${height}%` }}
                         />
                       </div>
                       <span
-                        className={`text-[10px] font-medium tabular-nums ${active ? "text-amber-700" : "text-emerald-900/50"}`}
+                        className={`text-[10px] font-medium tabular-nums ${active ? "text-indigo-700" : "text-blue-900/50"}`}
                         aria-current={active ? "date" : undefined}
                       >
                         {day}
@@ -267,7 +267,7 @@ export default function HeroWorkspacePreview() {
               </div>
             </section>
 
-            <section className="flex min-h-[174px] flex-col rounded-xl bg-[#163A2C] p-5 text-white ring-1 ring-emerald-950/10">
+            <section className="flex min-h-[174px] flex-col rounded-xl bg-[#4057ff] p-5 text-white ring-1 ring-blue-950/10">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-semibold">Next exam</h3>
                 <RotateCcw
@@ -284,7 +284,7 @@ export default function HeroWorkspacePreview() {
               </p>
               <Link
                 href="/signup"
-                className="mt-auto inline-flex min-h-9 items-center gap-1.5 pt-4 text-xs font-semibold text-emerald-100 transition duration-200 ease-out hover:text-white active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                className="mt-auto inline-flex min-h-9 items-center gap-1.5 pt-4 text-xs font-semibold text-blue-100 transition duration-200 ease-out hover:text-white active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               >
                 <CirclePlus size={15} aria-hidden="true" /> Add a course{" "}
                 <ArrowUpRight size={13} aria-hidden="true" />

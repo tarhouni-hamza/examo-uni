@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 84px",
-        color: "#163a2c",
-        backgroundColor: "#f7f8f5",
+        color: "#1d2a66",
+        backgroundColor: "#f7f8ff",
         fontFamily: "sans-serif",
       }}
     >
@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
             width: 48,
             height: 48,
             borderRadius: 16,
-            background: "#163a2c",
+            background: "#4057ff",
             color: "white",
             display: "flex",
             alignItems: "center",
@@ -57,13 +57,13 @@ export default function OpenGraphImage() {
         >
           Turn your syllabus into
           <br />
-          <span style={{ color: "#163a2c" }}>a daily study plan.</span>
+          <span style={{ color: "#4057ff" }}>a daily study plan.</span>
         </div>
-        <div style={{ fontSize: 25, color: "#5d6d66" }}>
+        <div style={{ fontSize: 25, color: "#5b6684" }}>
           Plan revision, practice active recall and track your progress.
         </div>
       </div>
-      <div style={{ fontSize: 19, color: "#5d6d66" }}>
+      <div style={{ fontSize: 19, color: "#5b6684" }}>
         A focused study space for your courses and goals.
       </div>
     </div>,
