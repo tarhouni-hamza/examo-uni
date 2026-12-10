@@ -1,14 +1,12 @@
 import Link from "next/link";
-import LandingPreview from "@/components/landing-preview";
+import HeroWorkspacePreview from "@/components/HeroWorkspacePreview";
 import {
-  ArrowRight,
   ArrowUpRight,
   Brain,
   CalendarDays,
   ChartNoAxesCombined,
   Check,
   GraduationCap,
-  Sparkles,
 } from "lucide-react";
 
 const features = [
@@ -54,7 +52,7 @@ const faq = [
   {
     question: "Does Examo come with course material?",
     answer:
-      "No. You bring your own courses and study material. Examo helps you organize and practice it without inventing official course content or past papers.",
+      "Examo works directly with your actual lecture slides, notes, and exam dates—zero generic filler.",
   },
   {
     question: "What happens after I create an account?",
@@ -63,8 +61,7 @@ const faq = [
   },
   {
     question: "Can I start for free?",
-    answer:
-      "Yes. The Free plan includes the core study workflow. Other plans are shown as coming soon and cannot be purchased yet.",
+    answer: "Yes. The core study planner is free to use.",
   },
 ];
 
@@ -88,7 +85,7 @@ function Logo() {
         <GraduationCap size={21} strokeWidth={2.2} aria-hidden="true" />
       </span>
       <span className="text-[21px] font-bold tracking-tight text-ink">
-        examo<span className="text-brand">.</span>
+        examo
       </span>
     </Link>
   );
@@ -107,7 +104,7 @@ export default function Home() {
         }}
       />
 
-      <header className="sticky top-0 z-40 border-b border-black/5 bg-white/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-emerald-950/5 bg-[#F6F8F7]/85 backdrop-blur-md transition-all">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <Logo />
           <nav
@@ -117,15 +114,15 @@ export default function Home() {
             <a className="transition-colors hover:text-ink" href="#features">
               Features
             </a>
-            <a className="transition-colors hover:text-ink" href="#how">
+            <a
+              className="transition-colors hover:text-ink"
+              href="#how-it-works"
+            >
               How it works
             </a>
             <a className="transition-colors hover:text-ink" href="#faq">
               FAQ
             </a>
-            <Link className="transition-colors hover:text-ink" href="/pricing">
-              Pricing
-            </Link>
           </nav>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
@@ -136,9 +133,10 @@ export default function Home() {
             </Link>
             <Link
               href="/signup"
-              className="button-primary min-h-10 px-4 py-2.5 sm:px-5"
+              className="button-primary min-h-10 px-4 py-2.5 sm:px-5 active:scale-[0.98] duration-200 ease-out motion-reduce:transition-none"
             >
-              Get started <ArrowUpRight size={16} aria-hidden="true" />
+              Start planning for free{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -147,29 +145,33 @@ export default function Home() {
       <section className="relative isolate border-b border-black/5">
         <div
           aria-hidden="true"
-          className="landing-glow pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_24%,_rgba(31,111,99,.10),_transparent_38%)]"
+          className="landing-glow pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_24%,_rgba(27,67,50,.10),_transparent_38%)]"
         />
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:px-10 lg:pb-28 lg:pt-20">
           <div className="relative z-10 max-w-2xl">
             <span className="landing-enter page-eyebrow inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-2 shadow-sm">
-              <Sparkles size={14} aria-hidden="true" /> Made for university exam
-              prep
+              BUILT FOR UNIVERSITY EXAMS
             </span>
-            <h1 className="landing-enter landing-delay-1 mt-6 text-[42px] font-semibold leading-[1.06] tracking-[-.055em] text-ink sm:text-6xl lg:text-[66px]">
-              Make your next exam feel{" "}
-              <span className="text-brand">more manageable.</span>
+            <h1 className="landing-enter landing-delay-1 mt-6 max-w-[15ch] text-[42px] font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[66px]">
+              Turn your syllabus into a daily study plan.
             </h1>
             <p className="landing-enter landing-delay-2 mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-              Bring your courses, revision plan, flashcards and progress into
-              one calm study space. Start small and shape it around your real
-              week.
+              Organize your courses, schedule realistic revision sessions, and
+              track active recall—all in one calm workspace built around your
+              real week.
             </p>
             <div className="landing-enter landing-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/signup" className="button-primary px-6">
-                Create my study space{" "}
-                <ArrowRight size={17} aria-hidden="true" />
+              <Link
+                href="/signup"
+                className="button-primary px-6 active:scale-[0.98] duration-200 ease-out motion-reduce:transition-none"
+              >
+                Start planning for free{" "}
+                <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
-              <a href="#how" className="button-secondary px-6">
+              <a
+                href="#how-it-works"
+                className="button-secondary px-6 active:scale-[0.98] duration-200 ease-out motion-reduce:transition-none"
+              >
                 See how it works
               </a>
             </div>
@@ -183,28 +185,38 @@ export default function Home() {
                 Free plan available
               </span>
             </div>
-            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-black/10 pt-5">
-              <div className="pr-3">
-                <p className="text-xs font-semibold text-ink">Plan</p>
-                <p className="mt-1 text-[11px] leading-4 text-muted">
-                  Break work into sessions
-                </p>
-              </div>
-              <div className="border-l border-black/10 px-4">
-                <p className="text-xs font-semibold text-ink">Practice</p>
-                <p className="mt-1 text-[11px] leading-4 text-muted">
-                  Recall what you learn
-                </p>
-              </div>
-              <div className="border-l border-black/10 pl-4">
-                <p className="text-xs font-semibold text-ink">Progress</p>
-                <p className="mt-1 text-[11px] leading-4 text-muted">
-                  See your study habits
-                </p>
-              </div>
-            </div>
           </div>
-          <LandingPreview />
+          <HeroWorkspacePreview />
+        </div>
+      </section>
+
+      <section
+        aria-label="Study methods"
+        className="border-b border-emerald-950/5 bg-white"
+      >
+        <div className="mx-auto grid max-w-7xl divide-y divide-emerald-950/5 px-5 py-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-10">
+          <article className="py-4 md:px-6 md:py-2 md:first:pl-0">
+            <h2 className="text-sm font-semibold text-ink">
+              Spaced Repetition
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Timed review intervals before you forget
+            </p>
+          </article>
+          <article className="py-4 md:px-6 md:py-2">
+            <h2 className="text-sm font-semibold text-ink">Active Recall</h2>
+            <p className="mt-1 text-sm text-muted">
+              Self-testing built into every session
+            </p>
+          </article>
+          <article className="py-4 md:px-6 md:py-2 md:last:pr-0">
+            <h2 className="text-sm font-semibold text-ink">
+              Adaptive Scheduling
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Build a plan around the time you have
+            </p>
+          </article>
         </div>
       </section>
 
@@ -226,7 +238,7 @@ export default function Home() {
             {features.map((feature, index) => (
               <article
                 key={feature.title}
-                className="group rounded-2xl border border-black/[.07] bg-[#fbfcfb] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand/25 hover:bg-white hover:shadow-soft sm:p-7"
+                className="group rounded-2xl border border-black/[.07] bg-[#fbfcfb] p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/25 hover:bg-white hover:shadow-soft active:scale-[0.99] motion-reduce:transition-none sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-transform group-hover:scale-105">
@@ -249,7 +261,7 @@ export default function Home() {
       </section>
 
       <section
-        id="how"
+        id="how-it-works"
         className="scroll-mt-24 border-y border-black/5 bg-paper py-20 sm:py-24"
       >
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.78fr_1.22fr] lg:items-center lg:gap-20 lg:px-10">
@@ -266,8 +278,8 @@ export default function Home() {
               href="/signup"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-brand transition-colors hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
             >
-              Create your free account{" "}
-              <ArrowRight size={16} aria-hidden="true" />
+              Start planning for free{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <div className="relative">
@@ -279,9 +291,9 @@ export default function Home() {
               {steps.map((step) => (
                 <li
                   key={step.number}
-                  className="relative flex gap-4 rounded-2xl border border-black/[.06] bg-white p-5 shadow-sm transition-shadow hover:shadow-soft sm:gap-5 sm:p-6"
+                  className="relative flex gap-4 rounded-2xl border border-black/[.06] bg-white p-5 shadow-sm transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-soft active:scale-[0.99] motion-reduce:transition-none sm:gap-5 sm:p-6"
                 >
-                  <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-sm font-bold text-brand">
+                  <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-sm font-bold tabular-nums text-brand">
                     {step.number}
                   </span>
                   <div className="pt-0.5">
@@ -332,7 +344,7 @@ export default function Home() {
       </section>
 
       <section className="bg-white px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#173d36] px-6 py-12 text-white shadow-lift sm:rounded-[32px] sm:px-12 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#163A2C] px-6 py-12 text-white shadow-lift sm:rounded-[32px] sm:px-12 sm:py-16 lg:px-16">
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-28 h-80 w-80 rounded-full border border-white/10"
@@ -354,9 +366,10 @@ export default function Home() {
             </p>
             <Link
               href="/signup"
-              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#173d36] transition-colors hover:bg-[#e7f1ed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#163A2C] transition duration-200 ease-out hover:bg-[#e7f1ed] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
             >
-              Get started for free <ArrowRight size={16} aria-hidden="true" />
+              Start planning for free{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -369,9 +382,6 @@ export default function Home() {
             aria-label="Footer navigation"
             className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"
           >
-            <Link className="transition-colors hover:text-ink" href="/pricing">
-              Pricing
-            </Link>
             <Link className="transition-colors hover:text-ink" href="/privacy">
               Privacy
             </Link>

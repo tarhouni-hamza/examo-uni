@@ -6,8 +6,8 @@
   --ink: 23 33 31;
   --muted: 93 108 103;
   --paper: 246 248 247;
-  --brand: 31 111 99;
-  --brand-dark: 20 84 76;
+  --brand: 22 58 44;
+  --brand-dark: 27 67 50;
   --brand-soft: 229 242 237;
 }
 * {
@@ -108,7 +108,7 @@ button:disabled {
   }
 
   .button-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none;
   }
 
   .button-secondary {
@@ -150,8 +150,8 @@ html.dark {
   --ink: 237 245 241;
   --muted: 165 181 174;
   --paper: 17 26 24;
-  --brand: 31 111 99;
-  --brand-dark: 20 84 76;
+  --brand: 22 58 44;
+  --brand-dark: 27 67 50;
   --brand-soft: 32 60 53;
 }
 html.dark .bg-white {

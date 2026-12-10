@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 84px",
-        color: "#173d36",
+        color: "#163a2c",
         backgroundColor: "#f7f8f5",
         fontFamily: "sans-serif",
       }}
@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
             width: 48,
             height: 48,
             borderRadius: 16,
-            background: "#1f6f63",
+            background: "#163a2c",
             color: "white",
             display: "flex",
             alignItems: "center",
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
         >
           E
         </div>
-        examo<span style={{ color: "#1f6f63" }}>.</span>
+        examo
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div
@@ -55,9 +55,9 @@ export default function OpenGraphImage() {
             letterSpacing: -2,
           }}
         >
-          University exam prep,
+          Turn your syllabus into
           <br />
-          <span style={{ color: "#1f6f63" }}>one clear step at a time.</span>
+          <span style={{ color: "#163a2c" }}>a daily study plan.</span>
         </div>
         <div style={{ fontSize: 25, color: "#5d6d66" }}>
           Plan revision, practice active recall and track your progress.
