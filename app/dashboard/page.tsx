@@ -125,18 +125,19 @@ export default async function Dashboard() {
   return (
     <AppShell>
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+        <div className="max-w-2xl">
           <p className="text-sm text-muted">
             {new Intl.DateTimeFormat("en", {
               weekday: "long",
               month: "long",
               day: "numeric",
-            }).format(new Date())}
+              timeZone: timezone,
+            }).format(now)}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">
             Welcome back, {firstName}.
           </h1>
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
             {subjects.length
               ? "Let’s make today count, one focused session at a time."
               : "Start by adding your first subject. Your plan can grow as you go."}
@@ -188,7 +189,7 @@ export default async function Dashboard() {
       </div>
       <section
         aria-labelledby="week-activity-title"
-        className="mt-6 rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-6"
+        className="app-card mt-6 p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -241,7 +242,7 @@ export default async function Dashboard() {
         </ol>
       </section>
       <div className="mt-7 grid gap-6 xl:grid-cols-[1.45fr_1fr]">
-        <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-7">
+        <section className="app-card p-5 sm:p-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="font-semibold">Your study tasks</h2>
@@ -256,7 +257,7 @@ export default async function Dashboard() {
           </div>
           <TaskList initialTasks={dashboardTasks} />
         </section>
-        <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-soft sm:p-7">
+        <section className="app-card p-5 sm:p-7">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Subject overview</h2>
             <Link href="/subjects" className="text-xs font-semibold text-brand">
@@ -289,16 +290,22 @@ export default async function Dashboard() {
                     )
                   : 0;
                 return (
-                  <div key={s.id}>
-                    <div className="mb-2 flex justify-between text-sm">
-                      <span className="font-medium">{s.name}</span>
-                      <span className="text-muted">{mastery}%</span>
+                  <Link
+                    key={s.id}
+                    href={`/subjects/${s.id}`}
+                    className="group block rounded-xl p-2 transition-colors hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                  >
+                    <div className="mb-2 flex justify-between gap-3 text-sm">
+                      <span className="truncate font-medium text-ink group-hover:text-brand-dark">
+                        {s.name}
+                      </span>
+                      <span className="shrink-0 text-muted">{mastery}%</span>
                     </div>
                     <ProgressBar value={mastery} />
                     <p className="mt-1.5 text-xs text-muted">
                       {s.chapters.length} chapters · {topics.length} topics
                     </p>
-                  </div>
+                  </Link>
                 );
               })}
             </div>

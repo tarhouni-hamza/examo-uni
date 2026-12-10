@@ -28,19 +28,15 @@ export default async function Onboarding() {
   return (
     <AppShell>
       <div className="mx-auto max-w-2xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">
-          First step
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold">
-          Set up your first subject
-        </h1>
-        <p className="mt-3 leading-7 text-muted">
+        <p className="page-eyebrow">First step</p>
+        <h1 className="page-title mt-3">Set up your first subject</h1>
+        <p className="mt-3 max-w-xl leading-7 text-muted">
           You don&apos;t need to upload all your notes now. Start with a course
           and an exam date; you can add chapters as you go.
         </p>
         <form
           action={addSubject}
-          className="mt-8 space-y-5 rounded-2xl border border-black/5 bg-white p-6"
+          className="app-card mt-8 space-y-5 p-6 sm:p-8"
         >
           <label className="block text-sm font-medium">
             Subject name
@@ -74,9 +70,7 @@ export default async function Onboarding() {
               <option value="3">Very high</option>
             </select>
           </label>
-          <button className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white">
-            Save subject
-          </button>
+          <button className="button-primary">Save subject</button>
         </form>
       </div>
     </AppShell>

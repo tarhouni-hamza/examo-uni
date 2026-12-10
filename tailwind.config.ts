@@ -5,12 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#17211f",
-        muted: "#687572",
-        paper: "#f6f8f6",
-        brand: { DEFAULT: "#287c70", dark: "#1e6259", soft: "#e4f2ee" },
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        brand: {
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          dark: "rgb(var(--brand-dark) / <alpha-value>)",
+          soft: "rgb(var(--brand-soft) / <alpha-value>)",
+        },
       },
-      boxShadow: { soft: "0 8px 30px rgba(20,50,44,.06)" },
+      boxShadow: {
+        soft: "0 10px 34px rgba(20,50,44,.055)",
+        lift: "0 24px 70px rgba(20,50,44,.12)",
+      },
     },
   },
   plugins: [],

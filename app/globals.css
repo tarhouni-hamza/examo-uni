@@ -3,6 +3,12 @@
 @tailwind utilities;
 :root {
   color-scheme: light;
+  --ink: 23 33 31;
+  --muted: 93 108 103;
+  --paper: 246 248 247;
+  --brand: 31 111 99;
+  --brand-dark: 20 84 76;
+  --brand-soft: 229 242 237;
 }
 * {
   box-sizing: border-box;
@@ -12,8 +18,8 @@ html {
 }
 body {
   margin: 0;
-  background: #f6f8f6;
-  color: #17211f;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
   font-family:
     Inter,
     ui-sans-serif,
@@ -34,16 +40,42 @@ select,
 textarea {
   outline-offset: 3px;
 }
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  @apply rounded-xl border border-black/10 bg-white text-sm text-ink transition-colors placeholder:text-muted/70 focus:border-brand;
+}
 :focus-visible {
-  outline: 2px solid #287c70;
+  outline: 2px solid rgb(var(--brand));
   outline-offset: 3px;
 }
 button:disabled {
   cursor: not-allowed;
 }
 ::selection {
-  background: #d7eee7;
-  color: #174c44;
+  background: rgb(var(--brand-soft));
+  color: rgb(var(--brand-dark));
+}
+@layer components {
+  .app-card {
+    @apply rounded-2xl border border-black/5 bg-white shadow-soft;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-black/10 bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand/25 hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .page-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[.16em] text-brand;
+  }
+
+  .page-title {
+    @apply text-3xl font-semibold tracking-[-.035em] text-ink sm:text-4xl;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -59,27 +91,37 @@ button:disabled {
   }
 }
 html.dark body {
-  background: #111a18;
-  color: #edf5f1;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+html.dark {
+  color-scheme: dark;
+  --ink: 237 245 241;
+  --muted: 165 181 174;
+  --paper: 17 26 24;
+  --brand: 31 111 99;
+  --brand-dark: 20 84 76;
+  --brand-soft: 32 60 53;
 }
 html.dark .bg-white {
   background: #182320;
 }
-html.dark .bg-paper {
-  background: #111a18;
+html.dark .text-brand-dark {
+  color: #a0dcc7;
 }
-html.dark .text-ink {
-  color: #edf5f1;
+html.dark .text-brand {
+  color: #91dbc2;
 }
-html.dark .text-muted {
-  color: #a5b5ae;
+html.dark :focus-visible {
+  outline-color: #8bd5b9;
+}
+html.dark ::selection {
+  background: #275449;
+  color: #ffffff;
 }
 html.dark .border-black\/5,
 html.dark .border-black\/10 {
   border-color: rgba(220, 240, 230, 0.12);
-}
-html.dark .bg-brand-soft {
-  background: #203c35;
 }
 html.dark .bg-\[\#eaf3ef\] {
   background: #203c35;

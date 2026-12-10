@@ -72,7 +72,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         >
           Skip to main content
         </a>
-        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-black/5 bg-white/90 px-5 backdrop-blur md:px-9">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-black/5 bg-white/85 px-4 shadow-[0_1px_8px_rgba(20,50,44,.025)] backdrop-blur-xl sm:px-6 md:h-[72px] md:px-9">
           <WorkspaceHeaderLabel />
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
@@ -84,7 +84,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               href="/settings"
               aria-label="Open account settings"
               title="Account settings"
-              className="grid h-9 w-9 place-items-center rounded-full bg-[#e5ede9] text-xs font-bold text-brand-dark transition hover:ring-2 hover:ring-brand/30"
+              className="grid h-10 w-10 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand-dark ring-1 ring-brand/10 transition hover:ring-2 hover:ring-brand/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
             >
               {session.user.name?.slice(0, 1).toUpperCase() || "S"}
             </Link>
@@ -93,7 +93,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto max-w-[1440px] px-5 pb-28 pt-5 focus:outline-none md:px-9 md:pb-28 md:pt-9 lg:pb-9"
+          className="mx-auto max-w-[1440px] px-4 pb-28 pt-6 focus:outline-none sm:px-6 md:px-9 md:pb-28 md:pt-9 lg:pb-9"
         >
           {children}
         </main>

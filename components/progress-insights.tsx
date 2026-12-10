@@ -113,9 +113,9 @@ export function ProgressInsights({
                   <Line
                     type="monotone"
                     dataKey="minutes"
-                    stroke="#287c70"
+                    stroke="#1f6f63"
                     strokeWidth={3}
-                    dot={{ r: 4, fill: "#287c70" }}
+                    dot={{ r: 4, fill: "#1f6f63" }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>
@@ -164,7 +164,7 @@ export function ProgressInsights({
                   <Tooltip formatter={(value) => [`${value}%`, "Mastery"]} />
                   <Bar
                     dataKey="mastery"
-                    fill="#287c70"
+                    fill="#1f6f63"
                     radius={[7, 7, 0, 0]}
                     maxBarSize={54}
                   />
