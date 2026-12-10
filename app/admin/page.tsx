@@ -1,7 +1,8 @@
-import { auth } from "@/auth";
+import { auth, signOut } from "@/auth";
+import Link from "next/link";
 import { isAdminEmail } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import {
   Activity,
   ArrowUpRight,
@@ -15,6 +16,11 @@ import {
 
 const dateKey = (date: Date) => date.toISOString().slice(0, 10);
 
+async function switchToOwnerAccount() {
+  "use server";
+  await signOut({ redirectTo: "/login?callbackUrl=%2Fadmin" });
+}
+
 function formatDate(date: Date | null) {
   if (!date) return "No sign-in recorded";
   return new Intl.DateTimeFormat("en", {
@@ -27,7 +33,32 @@ function formatDate(date: Date | null) {
 export default async function AdminDashboard() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login?callbackUrl=%2Fadmin");
-  if (!isAdminEmail(session.user.email)) notFound();
+  if (!isAdminEmail(session.user.email)) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-[#f5f7ff] px-4 py-10 text-slate-900">
+        <section className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 shadow-lg sm:p-9">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700">
+            <ShieldCheck size={23} />
+          </div>
+          <h1 className="mt-5 text-2xl font-semibold">Owner account required</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-600">
+            You are signed in as <strong className="break-all text-slate-900">{session.user.email || "an account without an email"}</strong>. This account is not on the Examo owner allowlist, so admin data stays hidden.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            Sign out, then sign in with the owner email address shown on the admin login page.
+          </p>
+          <form action={switchToOwnerAccount} className="mt-6">
+            <button className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white transition hover:bg-brand-dark">
+              Sign out and switch account
+            </button>
+          </form>
+          <Link href="/" className="mt-4 block text-center text-sm font-medium text-brand hover:underline">
+            Return to Examo
+          </Link>
+        </section>
+      </main>
+    );
+  }
 
   const now = new Date();
   const todayStart = new Date(now);
