@@ -66,15 +66,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           create: { userId: user.id, language: "ar", dailyStudyMinutes: 120 },
           update: {},
         });
-        if (user.email) {
-          await sendAccountNotice({
-            event: "signup",
-            name: user.name ?? null,
-            email: user.email,
-          });
-        }
       } catch (error) {
         console.warn("OAuth account setup failed", {
+          reason: error instanceof Error ? error.name : "unknown",
+        });
+      }
+
+      // Keep notification delivery independent from profile initialization.
+      if (!user.email) return;
+      try {
+        await sendAccountNotice({
+          event: "signup",
+          name: user.name ?? null,
+          email: user.email,
+        });
+      } catch (error) {
+        console.warn("Account email notification failed", {
           reason: error instanceof Error ? error.name : "unknown",
         });
       }
