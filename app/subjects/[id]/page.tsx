@@ -84,15 +84,7 @@ export default async function SubjectDetail({
           where: { deletedAt: null },
           orderBy: { order: "asc" },
           include: {
-            topics: {
-              include: {
-                studyNotes: {
-                  where: { userId: s.user.id },
-                  select: { content: true },
-                  take: 1,
-                },
-              },
-            },
+            topics: true,
           },
         },
       },
@@ -103,6 +95,24 @@ export default async function SubjectDetail({
     }),
   ]);
   if (!subject) notFound();
+
+  const topicIds = subject.chapters.flatMap((chapter) =>
+    chapter.topics.map((topic) => topic.id),
+  );
+  let notesByTopic = new Map<string, string>();
+  let notesAvailable = true;
+  if (topicIds.length) {
+    try {
+      const notes = await prisma.studyNote.findMany({
+        where: { userId: s.user.id, topicId: { in: topicIds } },
+        select: { topicId: true, content: true },
+      });
+      notesByTopic = new Map(notes.map((note) => [note.topicId, note.content]));
+    } catch (error) {
+      notesAvailable = false;
+      console.error("Could not load subject study notes", error);
+    }
+  }
   const locale = resolveLocale(profile?.language);
   return (
     <AppShell>
@@ -198,12 +208,19 @@ export default async function SubjectDetail({
                     <span className="text-muted">{Math.round(t.mastery)}%</span>
                   </div>
                   <ProgressBar value={t.mastery} />
-                  <TopicNotes
-                    topicId={t.id}
-                    topicTitle={t.title}
-                    initialContent={t.studyNotes[0]?.content ?? ""}
-                    locale={locale}
-                  />
+                  {notesAvailable ? (
+                    <TopicNotes
+                      topicId={t.id}
+                      topicTitle={t.title}
+                      initialContent={notesByTopic.get(t.id) ?? ""}
+                      locale={locale}
+                    />
+                  ) : (
+                    <p role="status" className="mt-3 text-sm text-muted">
+                      Study notes are temporarily unavailable. Your subject is
+                      still available.
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

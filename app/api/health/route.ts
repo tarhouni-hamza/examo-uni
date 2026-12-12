@@ -4,11 +4,13 @@ import { prisma } from "@/lib/prisma";
 export async function GET() {
   try {
     const [database] = await prisma.$queryRaw<
-      Array<{ userTable: string | null }>
+      Array<{ userTable: string | null; studyNoteTable: string | null }>
     >`
-      SELECT to_regclass('public."User"')::text AS "userTable"
+      SELECT
+        to_regclass('public."User"')::text AS "userTable",
+        to_regclass('public."StudyNote"')::text AS "studyNoteTable"
     `;
-    const schemaReady = Boolean(database?.userTable);
+    const schemaReady = Boolean(database?.userTable && database?.studyNoteTable);
 
     return NextResponse.json(
       {
@@ -16,7 +18,7 @@ export async function GET() {
         service: "examo",
         checks: {
           database: "ok",
-          schema: schemaReady ? "ok" : "missing",
+          schema: schemaReady ? "ok" : "missing_required_tables",
         },
         timestamp: new Date().toISOString(),
       },
