@@ -165,6 +165,19 @@ textarea {
   outline: 2px solid rgb(var(--brand));
   outline-offset: 3px;
 }
+html.focus-mode [data-app-navigation],
+html.focus-mode [data-app-header] {
+  display: none !important;
+}
+html.focus-mode #main-content {
+  max-width: 58rem;
+  padding-top: 1.5rem;
+}
+html.focus-mode body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(117, 166, 255, 0.16), transparent 55%),
+    rgb(var(--paper));
+}
 button:disabled {
   cursor: not-allowed;
 }

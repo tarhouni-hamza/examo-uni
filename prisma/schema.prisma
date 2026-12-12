@@ -70,6 +70,7 @@ model User {
   createdGroups    StudyGroup[]       @relation("GroupCreator")
   groupActivities  GroupActivity[]
   auditLogs        AuditLog[]
+  studyNotes       StudyNote[]
   subscription     Subscription?
 }
 
@@ -176,8 +177,23 @@ model Topic {
   chapter   Chapter    @relation(fields: [chapterId], references: [id], onDelete: Cascade)
   questions Question[]
   mistakes  Mistake[]
+  studyNotes StudyNote[]
 
   @@index([chapterId])
+}
+
+model StudyNote {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  topicId   String   @db.Uuid
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+  @@index([userId, updatedAt])
 }
 
 model Exam {

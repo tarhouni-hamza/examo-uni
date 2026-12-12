@@ -13,18 +13,20 @@ export default function Privacy() {
         <h2>Information we process</h2>
         <p>
           Examo processes account details, study preferences, subjects,
-          questions, study activity and files that you choose to upload. Do not
-          upload documents containing sensitive personal information unless you
-          have a clear reason and understand how they will be used.
+          questions, study activity, topic notes that you choose to save, and
+          files that you choose to upload. Topic notes are saved to your account
+          when you edit them. Do not upload documents containing sensitive
+          personal information unless you have a clear reason and understand how
+          they will be used.
         </p>
         <h2>Account activity alerts</h2>
         <p>
           Email/password registration creates an account directly without an
-          email confirmation code. When owner email alerts are configured,
-          Examo also sends the account holder&apos;s
-          name, email address, event type (new account or successful sign-in)
-          and event time to the service operator&apos;s alert inbox using Resend.
-          Login alerts are sent only after a successful sign-in.
+          email confirmation code. When owner email alerts are configured, Examo
+          also sends the account holder&apos;s name, email address, event type
+          (new account or successful sign-in) and event time to the service
+          operator&apos;s alert inbox using Resend. Login alerts are sent only
+          after a successful sign-in.
         </p>
         <p>
           Google registration uses Google sign-in. Resend is optional and is

@@ -5,6 +5,8 @@ import { notFound, redirect } from "next/navigation";
 import { ProgressBar } from "@/components/progress-bar";
 import { PlanGenerator } from "@/components/plan-generator";
 import { revalidatePath } from "next/cache";
+import { TopicNotes } from "@/components/topic-notes";
+import { resolveLocale } from "@/lib/i18n";
 
 async function addChapter(formData: FormData) {
   "use server";
@@ -74,17 +76,34 @@ export default async function SubjectDetail({
   const s = await auth();
   if (!s?.user?.id) redirect("/login");
   const [{ id }, { error, added }] = await Promise.all([params, searchParams]);
-  const subject = await prisma.subject.findFirst({
-    where: { id, userId: s.user.id, deletedAt: null },
-    include: {
-      chapters: {
-        where: { deletedAt: null },
-        orderBy: { order: "asc" },
-        include: { topics: true },
+  const [subject, profile] = await Promise.all([
+    prisma.subject.findFirst({
+      where: { id, userId: s.user.id, deletedAt: null },
+      include: {
+        chapters: {
+          where: { deletedAt: null },
+          orderBy: { order: "asc" },
+          include: {
+            topics: {
+              include: {
+                studyNotes: {
+                  where: { userId: s.user.id },
+                  select: { content: true },
+                  take: 1,
+                },
+              },
+            },
+          },
+        },
       },
-    },
-  });
+    }),
+    prisma.profile.findUnique({
+      where: { userId: s.user.id },
+      select: { language: true },
+    }),
+  ]);
   if (!subject) notFound();
+  const locale = resolveLocale(profile?.language);
   return (
     <AppShell>
       <p className="text-sm text-muted">Subjects / {subject.name}</p>
@@ -113,6 +132,7 @@ export default async function SubjectDetail({
       </div>
       <form
         action={addChapter}
+        id="chapter-form"
         className="mt-5 grid gap-3 rounded-2xl border border-black/5 bg-white p-5 sm:grid-cols-[1fr_150px_150px_auto] sm:items-end"
       >
         <input type="hidden" name="subjectId" value={subject.id} />
@@ -178,13 +198,25 @@ export default async function SubjectDetail({
                     <span className="text-muted">{Math.round(t.mastery)}%</span>
                   </div>
                   <ProgressBar value={t.mastery} />
+                  <TopicNotes
+                    topicId={t.id}
+                    topicTitle={t.title}
+                    initialContent={t.studyNotes[0]?.content ?? ""}
+                    locale={locale}
+                  />
                 </div>
               ))}
             </div>
             {!c.topics.length && (
-              <p className="mt-3 text-sm text-muted">
-                No topics added to this chapter yet.
-              </p>
+              <div className="mt-3 rounded-xl bg-paper p-4 text-sm text-muted">
+                <p>No topics added to this chapter yet.</p>
+                <a
+                  href={`#new-topic-${c.id}`}
+                  className="mt-2 inline-flex min-h-10 items-center rounded-lg px-2 font-semibold text-brand-dark underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                  Add the first topic
+                </a>
+              </div>
             )}
             <form
               action={addTopic}
@@ -212,8 +244,17 @@ export default async function SubjectDetail({
         ))}
       </div>
       {!subject.chapters.length && (
-        <div className="mt-8 rounded-2xl bg-white p-8 text-center text-sm text-muted">
-          No chapters yet. Add chapters and topics as you organize this subject.
+        <div className="mt-8 rounded-2xl bg-white p-8 text-center">
+          <p className="text-sm text-muted">
+            No chapters yet. Add chapters and topics as you organize this
+            subject.
+          </p>
+          <a
+            href="#chapter-form"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            Add a chapter
+          </a>
         </div>
       )}
     </AppShell>

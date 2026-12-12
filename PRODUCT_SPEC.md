@@ -35,7 +35,7 @@ The scheduling engine ranks topics using subject weight, difficulty and inverse 
 
 ### Active recall
 
-The database supports flashcards, question types, options, quiz attempts, answers and mistakes. Flashcard review scheduling supports Again/Hard/Good/Easy ratings through an authenticated endpoint. The UI currently flips cards and advances; connect rating controls and durable review history. The MCQ UI currently collects a local selection; implement server-side submission, correctness feedback and mistake creation.
+The database supports flashcards, question types, options, quiz attempts, answers, mistakes and per-user topic notes with debounced cloud autosave. Flashcard review scheduling supports Again/Hard/Good/Easy ratings through an authenticated endpoint. The UI currently flips cards and advances; connect rating controls and durable review history. The MCQ UI currently collects a local selection; implement server-side submission, correctness feedback and mistake creation.
 
 ### Mock exams and papers
 
@@ -51,7 +51,7 @@ The schema includes groups, membership, activity and challenge targets. The curr
 
 ## Data model
 
-Prisma schema includes: User, Profile, University, Subject, Chapter, Topic, Exam, StudyPlan, StudyTask, StudySession, Flashcard, Question, QuestionOption, QuizAttempt, QuizAnswer, MockExam, MockExamQuestion, PastPaper, UploadedResource, Mistake, StudyGroup, GroupMember, GroupActivity, Subscription and AuditLog, plus Auth.js Account, Session and VerificationToken.
+Prisma schema includes: User, Profile, University, Subject, Chapter, Topic, StudyNote, Exam, StudyPlan, StudyTask, StudySession, Flashcard, Question, QuestionOption, QuizAttempt, QuizAnswer, MockExam, MockExamQuestion, PastPaper, UploadedResource, Mistake, StudyGroup, GroupMember, GroupActivity, Subscription and AuditLog, plus Auth.js Account, Session and VerificationToken.
 
 Public identifiers use UUIDs for domain entities. Auth.js adapter entities use adapter-compatible identifiers. Common ownership, schedule and due-date lookups have indexes. Soft deletion is used for subjects and chapters.
 

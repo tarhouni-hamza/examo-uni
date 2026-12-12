@@ -1,6 +1,10 @@
 export const locales = ["ar", "fr", "en"] as const;
 export type Locale = (typeof locales)[number];
 
+export function resolveLocale(language?: string | null): Locale {
+  return locales.includes(language as Locale) ? (language as Locale) : "en";
+}
+
 export const messages = {
   en: {
     dashboard: "Dashboard",
@@ -15,6 +19,24 @@ export const messages = {
     start: "Start a 25-minute session",
     view: "View all",
     ready: "One focused session at a time.",
+    focusOn: "Enter focus mode",
+    focusOff: "Exit focus mode",
+    focusHint: "Hide navigation and notifications. Press Escape to exit.",
+    studyNotes: "Study notes",
+    notesPlaceholder: "Write a definition, example, or question to revisit…",
+    notesSaving: "Saving notes…",
+    notesSaved: "Saved to your account",
+    notesUnsaved: "Unsaved changes",
+    notesFailed: "Could not save notes.",
+    retry: "Retry",
+    noStudyTime: "Record a focused session to start your weekly chart.",
+    startSession: "Start a study session",
+    noTopics: "Add a chapter and topics to see mastery here.",
+    noSubjects: "Add a subject and topics to see mastery here.",
+    addTopics: "Add a chapter",
+    chartStudyMinutes: "Study minutes for the last seven days",
+    chartMastery: "Topic mastery by subject",
+    noData: "No recorded data",
   },
   fr: {
     dashboard: "Tableau de bord",
@@ -29,6 +51,27 @@ export const messages = {
     start: "Démarrer une session de 25 min",
     view: "Tout voir",
     ready: "Une session concentrée à la fois.",
+    focusOn: "Activer le mode concentration",
+    focusOff: "Quitter le mode concentration",
+    focusHint:
+      "Masquez la navigation et les notifications. Échap pour quitter.",
+    studyNotes: "Notes de révision",
+    notesPlaceholder:
+      "Notez une définition, un exemple ou une question à revoir…",
+    notesSaving: "Enregistrement des notes…",
+    notesSaved: "Enregistré dans votre compte",
+    notesUnsaved: "Modifications non enregistrées",
+    notesFailed: "Impossible d’enregistrer les notes.",
+    retry: "Réessayer",
+    noStudyTime:
+      "Enregistrez une session pour commencer votre graphique hebdomadaire.",
+    startSession: "Démarrer une session",
+    noTopics: "Ajoutez un chapitre et des sujets pour afficher la maîtrise.",
+    noSubjects: "Ajoutez une matière et des sujets pour afficher la maîtrise.",
+    addTopics: "Ajouter un chapitre",
+    chartStudyMinutes: "Minutes d’étude des sept derniers jours",
+    chartMastery: "Maîtrise des sujets par matière",
+    noData: "Aucune donnée enregistrée",
   },
   ar: {
     dashboard: "لوحة التحكم",
@@ -43,5 +86,23 @@ export const messages = {
     start: "ابدأ جلسة 25 دقيقة",
     view: "عرض الكل",
     ready: "جلسة تركيز واحدة في كل مرة.",
+    focusOn: "تفعيل وضع التركيز",
+    focusOff: "إنهاء وضع التركيز",
+    focusHint: "إخفاء التنقل والتنبيهات. اضغط Escape للخروج.",
+    studyNotes: "ملاحظات الدراسة",
+    notesPlaceholder: "اكتب تعريفًا أو مثالًا أو سؤالًا للمراجعة لاحقًا…",
+    notesSaving: "جارٍ حفظ الملاحظات…",
+    notesSaved: "تم الحفظ في حسابك",
+    notesUnsaved: "تغييرات غير محفوظة",
+    notesFailed: "تعذر حفظ الملاحظات.",
+    retry: "إعادة المحاولة",
+    noStudyTime: "سجّل جلسة تركيز لبدء مخططك الأسبوعي.",
+    startSession: "ابدأ جلسة دراسة",
+    noTopics: "أضف فصلًا ومواضيع لعرض مستوى الإتقان.",
+    noSubjects: "أضف مادة ومواضيع لعرض مستوى الإتقان.",
+    addTopics: "إضافة فصل",
+    chartStudyMinutes: "دقائق الدراسة خلال آخر سبعة أيام",
+    chartMastery: "إتقان المواضيع حسب المادة",
+    noData: "لا توجد بيانات مسجلة",
   },
 } satisfies Record<Locale, Record<string, string>>;

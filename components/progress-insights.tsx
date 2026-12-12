@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { messages, type Locale } from "@/lib/i18n";
 import { Download, LoaderCircle } from "lucide-react";
 import {
   CartesianGrid,
@@ -14,18 +16,28 @@ import {
   Bar,
 } from "recharts";
 
-type DailyPoint = { day: string; minutes: number; accuracy: number | null };
+type DailyPoint = {
+  day: string;
+  date: string;
+  minutes: number;
+  accuracy: number | null;
+};
 type SubjectPoint = { subject: string; mastery: number };
 
 export function ProgressInsights({
   daily,
   mastery,
+  locale,
+  hasSubjects,
 }: {
   daily: DailyPoint[];
   mastery: SubjectPoint[];
+  locale: Locale;
+  hasSubjects: boolean;
 }) {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState("");
+  const copy = messages[locale];
 
   async function downloadWorkbook() {
     setDownloading(true);
@@ -78,57 +90,81 @@ export function ProgressInsights({
         </p>
       )}
       <div className="grid gap-5 xl:grid-cols-2">
-        <section className="min-w-0 rounded-2xl border border-black/5 bg-white p-5 sm:p-6">
-          <h3 className="font-semibold">Study minutes · last 7 days</h3>
+        <section
+          dir={locale === "ar" ? "rtl" : "ltr"}
+          className="min-w-0 rounded-2xl border border-black/5 bg-white p-5 sm:p-6"
+        >
+          <h3 className="font-semibold">{copy.chartStudyMinutes}</h3>
           <p className="mt-1 text-xs text-muted">
             Daily time from recorded study sessions.
           </p>
           {daily.some((point) => point.minutes > 0) ? (
-            <div
-              className="mt-5 h-64 w-full"
-              role="img"
-              aria-label="Line chart of study minutes for the last seven days"
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart
-                  data={daily}
-                  margin={{ top: 8, right: 10, left: -18, bottom: 0 }}
-                >
-                  <CartesianGrid stroke="#e7ebf5" strokeDasharray="3 3" />
-                  <XAxis
-                    dataKey="day"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11, fill: "#77819c" }}
-                  />
-                  <YAxis
-                    allowDecimals={false}
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11, fill: "#77819c" }}
-                  />
-                  <Tooltip
-                    formatter={(value) => [`${value} min`, "Study time"]}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="minutes"
-                    stroke="#4057ff"
-                    strokeWidth={3}
-                    dot={{ r: 4, fill: "#4057ff" }}
-                    activeDot={{ r: 6 }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+            <>
+              <div
+                className="mt-5 h-64 w-full"
+                role="img"
+                aria-label={copy.chartStudyMinutes}
+                aria-describedby="study-chart-data"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart
+                    data={daily}
+                    margin={{ top: 8, right: 10, left: -18, bottom: 0 }}
+                  >
+                    <CartesianGrid stroke="#e7ebf5" strokeDasharray="3 3" />
+                    <XAxis
+                      dataKey="day"
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fontSize: 11, fill: "#77819c" }}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fontSize: 11, fill: "#77819c" }}
+                    />
+                    <Tooltip
+                      formatter={(value) => [`${value} min`, "Study time"]}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="minutes"
+                      stroke="#4057ff"
+                      strokeWidth={3}
+                      dot={{ r: 4, fill: "#4057ff" }}
+                      activeDot={{ r: 6 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+              <ul id="study-chart-data" className="sr-only">
+                {daily.map((point) => (
+                  <li key={point.date}>
+                    {point.date}: {point.minutes} minutes;{" "}
+                    {point.accuracy === null
+                      ? copy.noData
+                      : `${point.accuracy}%`}
+                  </li>
+                ))}
+              </ul>
+            </>
           ) : (
-            <div className="mt-5 grid h-64 place-items-center rounded-xl bg-paper px-5 text-center text-sm text-muted">
-              Record a study session and your weekly chart will appear here.
+            <div className="mt-5 grid min-h-64 place-items-center rounded-xl bg-paper px-5 py-8 text-center">
+              <div>
+                <p className="text-sm text-muted">{copy.noStudyTime}</p>
+                <Link
+                  href="/study-session"
+                  className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  {copy.startSession}
+                </Link>
+              </div>
             </div>
           )}
         </section>
         <section className="min-w-0 rounded-2xl border border-black/5 bg-white p-5 sm:p-6">
-          <h3 className="font-semibold">Topic mastery by subject</h3>
+          <h3 className="font-semibold">{copy.chartMastery}</h3>
           <p className="mt-1 text-xs text-muted">
             Average mastery recorded for each subject.
           </p>
@@ -136,7 +172,7 @@ export function ProgressInsights({
             <div
               className="mt-5 h-64 w-full"
               role="img"
-              aria-label="Bar chart of topic mastery by subject"
+              aria-label={copy.chartMastery}
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
@@ -172,8 +208,18 @@ export function ProgressInsights({
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="mt-5 grid h-64 place-items-center rounded-xl bg-paper px-5 text-center text-sm text-muted">
-              Add topics to your subjects to see mastery here.
+            <div className="mt-5 grid min-h-64 place-items-center rounded-xl bg-paper px-5 py-8 text-center">
+              <div>
+                <p className="text-sm text-muted">
+                  {hasSubjects ? copy.noTopics : copy.noSubjects}
+                </p>
+                <Link
+                  href="/subjects"
+                  className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-brand/25 bg-white px-4 py-2.5 text-sm font-semibold text-brand-dark hover:bg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  {copy.addTopics}
+                </Link>
+              </div>
             </div>
           )}
         </section>

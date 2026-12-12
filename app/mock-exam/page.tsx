@@ -14,6 +14,14 @@ export default async function MockExam() {
     orderBy: { createdAt: "desc" },
     take: 20,
   });
+  const profile = await prisma.profile.findUnique({
+    where: { userId: s.user.id },
+    select: { language: true },
+  });
+  const locale =
+    profile?.language === "ar" || profile?.language === "fr"
+      ? profile.language
+      : "en";
   const safe = questions
     .filter((question) => question.options.length >= 2)
     .map((question) => ({
@@ -35,7 +43,7 @@ export default async function MockExam() {
       </div>
       {safe.length ? (
         <>
-          <MockTimer minutes={45} />
+          <MockTimer minutes={45} locale={locale} />
           <Quiz questions={safe} title="Mock exam" />
         </>
       ) : (

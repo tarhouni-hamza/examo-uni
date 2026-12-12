@@ -72,6 +72,7 @@ export function MobileNav() {
   return (
     <nav
       ref={navRef}
+      data-app-navigation
       aria-label="Mobile navigation"
       className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-black/10 bg-white/95 px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(24,31,61,.07)] backdrop-blur lg:hidden"
     >

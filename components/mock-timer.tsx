@@ -1,18 +1,41 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Clock3, Pause, Play, RotateCcw } from "lucide-react";
+import {
+  Clock3,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  RotateCcw,
+} from "lucide-react";
+import { messages, type Locale } from "@/lib/i18n";
 export function MockTimer({
   minutes = 30,
   saveOnComplete = false,
+  locale = "en",
 }: {
   minutes?: number;
   saveOnComplete?: boolean;
+  locale?: Locale;
 }) {
   const [seconds, setSeconds] = useState(minutes * 60),
     [running, setRunning] = useState(false),
     [saved, setSaved] = useState(false),
     [saving, setSaving] = useState(false),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [focusMode, setFocusMode] = useState(false);
+  const copy = messages[locale];
+  useEffect(() => {
+    document.documentElement.classList.toggle("focus-mode", focusMode);
+    return () => document.documentElement.classList.remove("focus-mode");
+  }, [focusMode]);
+  useEffect(() => {
+    function exitOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setFocusMode(false);
+    }
+    window.addEventListener("keydown", exitOnEscape);
+    return () => window.removeEventListener("keydown", exitOnEscape);
+  }, []);
   useEffect(() => {
     if (!running || seconds <= 0) return;
     const timer = setInterval(
@@ -52,10 +75,22 @@ export function MockTimer({
       .padStart(2, "0"),
     s = (seconds % 60).toString().padStart(2, "0");
   return (
-    <div className="mt-8 max-w-xl rounded-2xl border border-black/5 bg-white p-7">
-      <div className="flex items-center gap-2 text-sm text-muted">
-        <Clock3 size={17} /> Practice timer
+    <div className="mt-8 max-w-xl rounded-2xl border border-black/5 bg-white p-7 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-sm text-muted">
+          <Clock3 size={17} /> Practice timer
+        </div>
+        <button
+          type="button"
+          aria-pressed={focusMode}
+          onClick={() => setFocusMode((current) => !current)}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-brand/20 px-3 py-2 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          {focusMode ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+          {focusMode ? copy.focusOff : copy.focusOn}
+        </button>
       </div>
+      <p className="mt-2 text-xs text-muted">{copy.focusHint}</p>
       <div className="my-7 text-center font-mono text-6xl font-semibold tracking-tight">
         {m}:{s}
       </div>

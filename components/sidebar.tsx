@@ -34,7 +34,10 @@ const secondaryItems = [
 export function Sidebar() {
   const path = usePathname();
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r border-black/5 bg-white px-5 py-7 lg:block">
+    <aside
+      data-app-navigation
+      className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r border-black/5 bg-white px-5 py-7 lg:block"
+    >
       <Link href="/dashboard" className="mb-10 flex items-center gap-3 px-2">
         <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand text-white">
           <GraduationCap size={22} />

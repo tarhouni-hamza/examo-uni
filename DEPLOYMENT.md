@@ -31,8 +31,11 @@ includes a demonstration seed command; create test accounts through signup.
 Push this project directory to a private GitHub repository, then import that
 repository in Vercel. Vercel should detect the Next.js framework automatically.
 Use the repository root containing `package.json` and `prisma/schema.prisma` as
-the project root. Keep the default install and build commands; the build script
-generates Prisma Client before running `next build`.
+the project root. `vercel.json` runs `npm run vercel-build`, which applies pending
+Prisma migrations using the Neon direct connection before generating Prisma
+Client and building the app. Vercel's Neon integration must provide its direct
+connection URL or the unpooled host and credentials; the build stops safely if
+it cannot find them.
 
 ## 4. Set environment variables
 
@@ -67,15 +70,11 @@ timestamps are recorded in `AuditLog`; database write failures are logged and
 do not block authentication. Set `ADMIN_EMAIL` in each Vercel environment where
 you want owner access.
 
-After adding a migration, apply it to the target database with
-`npm run db:deploy` from a trusted terminal before the deployment uses the new
-schema. The migration removes the unused pending signup verification table.
-
-For migrations, run `npm run db:deploy` from a trusted terminal using the
-provider's direct (non-pooled) PostgreSQL connection string as `DATABASE_URL`.
-For Vercel runtime, use the provider's pooled connection string. Follow the
-provider's Prisma guidance for pool mode and connection limits; do not copy a
-pool suffix or limit from another provider.
+For local development, apply reviewed migrations with `npm run db:deploy` using
+the local database URL. The Vercel build handles migrations with the provider's
+direct connection; the app runtime continues using the pooled `DATABASE_URL`.
+Keep Preview and Production databases isolated, and review each migration before
+merging it because Vercel applies pending migrations during deployment.
 
 ## 5. Deploy a preview and verify
 
